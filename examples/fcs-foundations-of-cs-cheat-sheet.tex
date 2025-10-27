@@ -1,0 +1,278 @@
+\documentclass[10pt,a4paper]{article}
+
+% Set page margins
+\usepackage[margin=0.5cm]{geometry}
+
+% For using small fonts
+\usepackage{microtype}
+\usepackage{amsmath} % For math formulas
+\usepackage{color} % For coloring cells
+\usepackage{array} % For centering in tabular
+\usepackage{tikz, wasysym}
+\usetikzlibrary{automata,positioning}
+% For 3-column layout
+\usepackage{multicol}
+\setlength{\columnsep}{0.2cm}
+
+\usepackage{stmaryrd}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+
+\begin{document}
+\scriptsize
+\begin{multicols}{3}
+\noindent % Prevents indenting the first line of each column
+\begin{gather*}
+    \begin{array}{|l|l|m{2cm}|}
+        \hline
+        \textbf{Statement} & \textbf{Example} & \textbf{Explanation} \\
+        \hline
+        \text{Consistent} & p \to \neg p & \text{true or false} \\
+        \hline
+        \text{Inconsistent} & p \land \neg p & \text{Always false} \\
+        \hline
+        \text{Contradiction} & p \land \neg p & \text{Always false} \\
+        \hline
+        \text{Tautology} & p \lor \neg p & \text{Always true} \\
+        \hline
+    \end{array}\\
+    \text{Type of Proof}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Direct}: Prove $p \to q$. Assume $p$ and show $q$.\\
+        \hline
+        \textbf{Indirect}: Prove $p \to q$. Assume $\neg q$ and show $\neg p$.\\
+        \hline
+        \textbf{Contrapositive}: Prove $p \to q$. Prove $\neg q \to \neg p$.\\
+        \hline
+        \textbf{Contradiction}: Prove $p \to q$. Assume $p \land \neg q$. Show a contradiction.\\
+        \hline
+        \textbf{Induction}: Prove $p(n)$. Show $p(1)$ and $p(k) \to p(k + 1)$.\\
+        \hline
+    \end{tabular}\\
+    \text{Homsky Ierarchy}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Type 0}: Recursively enumerable languages (Turing machines).\\
+        \hline
+        \textbf{Type 1}: $a^n b^n c^n$ Context-sensitive languages (linear bounded automata).\\
+        \hline
+        \textbf{Type 2}: $a^n b^n$ Context-free languages (push-down automata).\\
+        \hline
+        \textbf{Type 3}: $a^* b^*$ Regular languages (finite automata).\\
+        \hline
+    \end{tabular}\\
+    \text{Master Theorem}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        $T(n) = aT\left(\frac{n}{b}\right) + O(n^d)$\\
+        \hline
+        \textbf{Case 1}: $d < \log_b{a}$, $T(n) = O(n^{\log_b{a}})$\\
+        \hline
+        \textbf{Case 2}: $d = \log_b{a}$, $T(n) = O(n^d \log n)$\\
+        \hline
+        \textbf{Case 3}: $d > \log_b{a}$, $T(n) = O(n^d)$\\
+        \hline
+    \end{tabular}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Insertion Sort}: A simple sorting algorithm that builds the final sorted array one item at a time.\\
+        \textbf{Psuedo-code}:\\
+        function Shift($array, i, j$)\\
+        \hspace{0.2cm}if $i \leq j$ then\\
+        \hspace{0.4cm}return $array$\\
+        \hspace{0.2cm}end if\\
+        \hspace{0.2cm}temp $\leftarrow array[j]$\\
+        \hspace{0.2cm}for $0 \leq k \leq (i - j - 1) do$\\
+        \hspace{0.4cm}array[i - k] $\leftarrow array[i - k - 1]$\\
+        \hspace{0.2cm}end for\\
+        \hspace{0.2cm}array[j] $\leftarrow temp$\\
+        \hspace{0.2cm}return $array$\\
+        end function\\\\
+        function InsertionSort($vector$)\\
+        \hspace{0.2cm}for $2 \leq i \leq$ LENGTH($vector$) do\\
+        \hspace{0.4cm}$j \leftarrow i$\\
+        \hspace{0.4cm}while $(vector[i] < vector[j - 1]) \land (j > 1)$ do\\
+        \hspace{0.6cm}$j \leftarrow j - 1$\\
+        \hspace{0.4cm}end while\\
+        \hspace{0.4cm}Shift($vector, i, j$)\\
+        \hspace{0.2cm}end for\\
+        \hspace{0.2cm}return $vector$\\
+        end function\\\hline
+        \textbf{Linear Search}: A simple search algorithm that finds the position of a target value within an array.\\
+        \textbf{Psuedo-code}:\\
+        function LinearSearch($v, item$)\\
+        \hspace{0.2cm}for ($1 \leq i \leq$ LENGTH($v$)) do\\
+        \hspace{0.4cm}if $v[i] = item$ then\\
+        \hspace{0.6cm}return $i$\\
+        \hspace{0.4cm}end if\\
+        \hspace{0.2cm}end for\\
+        \hspace{0.2cm}return -1\\
+        end function\\\hline
+        \textbf{Binary Search}: A search algorithm that finds the position of a target value within a sorted array.\\
+        \textbf{Psuedo-code}:\\
+        function BinarySearch($v, item$)\\
+        \hspace{0.2cm}$low \leftarrow 1$\\
+        \hspace{0.2cm}$high \leftarrow$ LENGTH($v$)\\
+        \hspace{0.2cm}while $low \leq high$ do\\
+        \hspace{0.4cm}$mid \leftarrow (low + high) / 2$\\
+        \hspace{0.4cm}if $v[mid] = item$ then\\
+        \hspace{0.6cm}return $mid$\\
+        \hspace{0.4cm}else if $v[mid] < item$ then\\
+        \hspace{0.6cm}$low \leftarrow mid + 1$\\
+        \hspace{0.4cm}else\\
+        \hspace{0.6cm}$high \leftarrow mid - 1$\\
+        \hspace{0.4cm}end if\\
+        \hspace{0.2cm}end while\\
+        \hspace{0.2cm}return -1\\
+        end function\\
+        \hline
+\end{tabular}
+\end{gather*}
+\begin{gather*}
+    \text{Algorithms}\\
+    \begin{tabular}{|m{2cm}|m{2cm}|m{2cm}|m{2cm}|m{2cm}|}
+        \hline
+        Algo & Best & Average & Worst & Space\\\hline
+        Insertion Sort & $O(n)$ & $O(n^2)$ & $O(n^2)$ & $O(1)$\\\hline
+        Merge Sort & $O(n\log n)$ & $O(n\log n)$ & $O(n\log n)$ & $O(n)$\\\hline
+        Selection Sort & $O(n^2)$ & $O(n^2)$ & $O(n^2)$ & $O(1)$\\\hline
+        Bubble Sort & $O(n)$ & $O(n^2)$ & $O(n^2)$ & $O(1)$\\\hline
+        Quick Sort & $O(n\log n)$ & $O(n\log n)$ & $O(n^2)$ & $O(\log n)$\\\hline
+        Binary Search & $O(1)$ & $O(\log n)$ & $O(\log n)$ & $O(1)$\\\hline
+        Linear Search & $O(1)$ & $O(n)$ & $O(n)$ & $O(1)$\\\hline
+    \end{tabular}\\
+    \text{Turing Machine $ a^n c b^n, n > 0$}\\
+    \begin{tikzpicture}[shorten >=1pt,node distance=2.4cm,on grid,auto]
+        \node[state, initial] (q0) {$q_0$};
+        \node[state] (q1) [right=of q0] {$q_1$};
+        \node[state] (q2) [right=of q1] {$q_2$};
+        \node[state] (q3) [right=of q2] {$q_3$};
+        \node[state] (q4) [right=of q3] {$q_4$};
+        \node[state] (q5) [below=of q4] {$q_5$};
+        \node[state] (q6) [left=of q5] {$q_6$};
+        \node[state, accepting] (q7) [left=of q6] {$Accept$};
+        \path[->]
+        (q0) edge node {$a \to \blacksquare, R$} (q1)
+        (q1) edge [loop above] node {$a \to a, R$} (q1)
+        (q1) edge node {$c \to c , R$} (q2)
+        (q2) edge [loop above] node {$b \to b, R$} (q2)
+        (q2) edge node {$\blacksquare \to \blacksquare , L$} (q3)
+        (q3) edge node {$b \to \blacksquare , L$} (q4)
+        (q4) edge [loop right] node {$\begin{matrix}a \to a, L\\b \to b, L\\ c \to c, L\end{matrix}$} (q4)
+        (q4) edge node {$\blacksquare \to \blacksquare , R$} (q5)
+        (q5) edge node {$c \to \blacksquare , R$} (q6)
+        (q6) edge node {$\blacksquare \to \blacksquare , R$} (q7)
+        (q5) edge node {$a \to \blacksquare , R$} (q1);
+    \end{tikzpicture}\\
+    \text{Design a finite state machine to accept all binary strings starting with 1 and with an odd number of 1s.}\\
+    \begin{tikzpicture}[shorten >=1pt,node distance=1.5cm,on grid,auto]
+        \node[state, initial] (q0) {$q_0$};
+        \node[state, accepting] (q1) [right=of q0] {$q_1$};
+        \node[state] (q2) [below=of q1] {$q_2$};
+        \path[->]
+        (q0) edge node {1} (q1)
+        (q1) edge [loop above] node {0} (q1);
+        \path[->,draw,thick, bend right=60]
+        (q1) edge node {$1$} (q2)
+        (q2) edge node {$1$} (q1);
+        \path[->]
+        (q2) edge [loop below] node {$0$} (q2);
+    \end{tikzpicture}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Definition of Big-O Notation}:\\
+        A function $f(n)$ is $O(g(n))$ if there exist constants $c$ and $n_0$ such that $0 \leq f(n) \leq c \cdot g(n)$ for all $n \geq n_0$.\\
+        \hline
+        \textbf{Prove $f(n) = O(n\log n)$ for $ f(n) = 3n \log n + 2n + 5 $}\\
+        \textbf{Step 1. Identify the dominant term}:\\
+        The function $f(n)$ has three terms: $3n \log n$, $2n$ and $5$.\\
+        The dominant term is $3n \log n$, because it grows the fastest.\\
+        \textbf{Step 2. Claim}:\\
+        The asymptotic function $f(n)$ is $O(n \log n)$.\\
+        \textbf{Step 3.  Proof using the definition of Big-O.}:\\
+        By definition, $f(n) = O(g(n))$ if there exist constants $c$ and $n_0$ such that $0 \leq f(n) \leq c \cdot g(n)$ for all $n \geq n_0$.\\
+        Let $c = 4$ and $n_0 = 1$.\\
+        Then $0 \leq 3n \log n + 2n + 5 \leq 4n \log n$ for all $n \geq 1$.\\
+        \textbf{Step 4. Conclusion}:\\
+        Therefore, $f(n) = O(n \log n)$.\\
+        \hline
+        \textbf{CFG Language description}:\\
+        $L(G) = \{a^n b^m | n > m > 0\}$
+        \begin{itemize}
+            \item $S \to aaUb$
+            \item $U \to aUb | aU | \varepsilon$
+        \end{itemize}\\
+        $L(G) = \{w | w = \{a,b\}, a^n, b^m, n >m, |w| \ge 1\}$\\
+        \begin{itemize}
+            \item $S \to UaU$
+            \item $U \to UaUbU | UbUaU| aU | \varepsilon $
+        \end{itemize}\\
+        \hline
+    \end{tabular}
+\end{gather*}
+\begin{gather*}
+    \rule{0pt}{9cm}
+    \text{Algorithms}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Bubble Sort}: A simple sorting algorithm that repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order.\\
+        \textbf{Psuedo-code}:\\
+        function BubbleSort($array$)\\
+        \hspace{0.2cm}for $1 \leq i \leq$ LENGTH($array$) do\\
+        \hspace{0.4cm}for $1 \leq j \leq$ LENGTH($array$) - 1 do\\
+        \hspace{0.6cm}if $array[j] > array[j + 1]$ then\\
+        \hspace{0.8cm}swap($array[j], array[j + 1]$)\\
+        \hspace{0.6cm}end if\\
+        \hspace{0.4cm}end for\\
+        \hspace{0.2cm}end for\\
+        \hspace{0.2cm}return $array$\\
+        end function\\
+        \hline
+        \textbf{Merge Sort}: A sorting algorithm that divides the unsorted list into $n$ sublists, each containing one element, and then repeatedly merges sublists to produce new sorted sublists until there is only one sublist remaining.\\
+        \textbf{Psuedo-code}:\\
+        function MergeSort($array$)\\
+        \hspace{0.2cm}if LENGTH($array$) $\leq 1$ then\\
+        \hspace{0.4cm}return $array$\\
+        \hspace{0.2cm}end if\\
+        \hspace{0.2cm}$mid \leftarrow$ LENGTH($array$) / 2\\
+        \hspace{0.2cm}$left \leftarrow$ MergeSort($array[1, mid]$)\\
+        \hspace{0.2cm}$right \leftarrow$ MergeSort($array[mid + 1, $LENGTH($array$)])\\
+        \hspace{0.2cm}return Merge($left, right$)\\
+        end function\\
+        \hline
+        \textbf{Selection Sort}: A simple sorting algorithm that divides the input list into two parts: the sublist of items already sorted and the sublist of items remaining to be sorted.\\
+        \textbf{Psuedo-code}:\\
+        function SelectionSort($array$)\\
+        \hspace{0.2cm}for $1 \leq i \leq$ LENGTH($array$) - 1 do\\
+        \hspace{0.4cm}$min \leftarrow i$\\
+        \hspace{0.4cm}for $i + 1 \leq j \leq$ LENGTH($array$) do\\
+        \hspace{0.6cm}if $array[j] < array[min]$ then\\
+        \hspace{0.8cm}$min \leftarrow j$\\
+        \hspace{0.6cm}end if\\
+        \hspace{0.4cm}end for\\
+        \hspace{0.4cm}swap($array[i], array[min]$)\\
+        \hspace{0.2cm}end for\\
+        \hspace{0.2cm}return $array$\\
+        end function\\
+        \hline
+        \textbf{Quick Sort}: A sorting algorithm that picks an element as pivot and partitions the given array around the picked pivot.\\
+        \textbf{Psuedo-code}:\\
+        function QuickSort($array$)\\
+        \hspace{0.2cm}if LENGTH($array$) $\leq 1$ then\\
+        \hspace{0.4cm}return $array$\\
+        \hspace{0.2cm}end if\\
+        \hspace{0.2cm}$pivot \leftarrow array[1]$\\
+        \hspace{0.2cm}$left \leftarrow \{x \in array \mid x < pivot\}$\\
+        \hspace{0.2cm}$right \leftarrow \{x \in array \mid x > pivot\}$\\
+        \hspace{0.2cm}$equal \leftarrow \{x \in array \mid x = pivot\}$\\
+        \hspace{0.2cm}return QuickSort($left$) + $equal$ + QuickSort($right$)\\
+        end function\\
+        \hline
+    \end{tabular}\\
+\end{gather*}
+\end{multicols}
+\end{document}

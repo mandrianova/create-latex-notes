@@ -1,0 +1,215 @@
+\documentclass[10pt,a4paper]{article}
+
+% Set page margins
+\usepackage[margin=0.5cm]{geometry}
+
+% For using small fonts
+\usepackage{microtype}
+\usepackage{amsmath} % For math formulas
+\usepackage{color} % For coloring cells
+\usepackage{array} % For centering in tabular
+\usepackage{tikz, wasysym}
+\usetikzlibrary{automata,positioning}
+% For 3-column layout
+\usepackage{multicol}
+\setlength{\columnsep}{0.2cm}
+
+\usepackage{stmaryrd}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+
+\begin{document}
+    \scriptsize
+    \begin{multicols}{3}
+        \noindent % Prevents indenting the first line of each column
+        \begin{gather*}
+            \text{Vocabulary}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+               \textbf{HTTP} - HyperText Transfer Protocol. A protocol for transferring hypertext requests and information between servers and browsers.\\
+                \textbf{HTTPS} - HyperText Transfer Protocol Secure. Encrypted HTTP.\\
+                \textbf{FTP} - File Transfer Protocol. A standard network protocol used to transfer files from one host to another host over a TCP-based network.\\
+                \textbf{SMTP} - Simple Mail Transfer Protocol. A protocol for sending email messages between servers.\\
+                \textbf{HTML} - HyperText Markup Language. A markup language for creating web pages.\\
+                \textbf{URL} - Uniform Resource Locator. A reference to a web resource that specifies its location on a computer network and a mechanism for retrieving it.\\
+                \textbf{DNS} - Domain Name System. A hierarchical decentralized naming system for computers, services, or other resources connected to the Internet or a private network.\\
+                \textbf{TCP} - Transmission Control Protocol\\
+                \textbf{UDP} - User Datagram Protocol\\
+                \textbf{OSI Model} - A theoretical model with 7 layers (application, presentation, session, transport, network, data link, physical)\\
+                \textbf{TCP/IP Model} - A practical implementation with 5 layers (application, transport, Internet, link, physical)\\
+                \textbf{SoC} - Separation of Concerns. A design principle for separating a computer program into distinct sections, each addressing a separate concern.\\
+                \textbf{REST} - Representational State Transfer. An architectural style for designing networked applications.\\
+                \textbf{GET} - A request method used to retrieve data from a server. Parameters are sent in the URL.\\
+                \textbf{POST} - A request method used to submit data to be processed to a specified resource. Parameters are sent in the body.\\
+                \textbf{API} - Application Programming Interface. A set of rules and protocols for building and interacting with software applications.\\
+                \textbf{SQL} - Structured Query Language. A domain-specific language used in programming and managing data held in a relational database management system.\\
+                \textbf{Purpose of a Database} - To store and retrieve related data. CRUD operations (Create, Read, Update, Delete). Provide structure of data.\\
+                \textbf{Relational Database} - A database based on the relational model of data. It is a collection of data items organized as a set of formally-described tables from which data can be accessed or reassembled in many different ways without having to reorganize the database tables.\\
+                \textbf{Primary Key} - A unique identifier for a record in a database. NOT NULL, UNIQUE, and indexed.\\
+                \textbf{Foreign Key} - A field in a table that links to the primary key of another table. Used to establish and enforce a link between data in two tables.\\
+                \textbf{Index} - A data structure that improves the speed of data retrieval operations on a database table at the cost of additional writes and storage space.\\
+                \textbf{Constraint} - A rule that is used to limit the type of data that can be entered into a table. E.g., NOT NULL, UNIQUE, CHECK, DEFAULT, FOREIGN KEY.\\
+                \textbf{ACID} - Atomicity, Consistency, Isolation, Durability. A set of properties of database transactions intended to guarantee validity even in the event of errors, power failures, etc.\\
+                \textbf{Atomicity} - A transaction is all or nothing. If one part of the transaction fails, the entire transaction fails.\\
+                \textbf{Consistency} - A transaction must take the database from one valid state to another.\\
+                \textbf{Isolation} - Transactions are isolated from each other until they are completed.\\
+                \textbf{Durability} - Once a transaction is committed, it will remain in the system, even if there is a system failure.\\
+                \textbf{Normalization} - The process of organizing a database into tables in such a way that redundancy is reduced and data integrity is improved.\\
+                \textbf{LEFT JOIN} - Returns all records from the left table and the matched records from the right table. The result is NULL from the right side if there is no match.\\
+                \textbf{RIGHT JOIN} - Returns all records from the right table and the matched records from the left table. The result is NULL from the left side when there is no match.\\
+                \textbf{INNER JOIN} - Returns records that have matching values in both tables. Only the matched records are returned.\\
+                \textbf{FULL JOIN} - Returns all records when there is a match in either left or right table.\\
+                \textbf{UNION} - Combines the result of two or more SELECT statements.\\
+                \hline
+            \end{tabular}
+        \end{gather*}
+        \begin{gather*}
+            \text{MySQL SQL Commands. Examples}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                -- Database Commands\\
+                CREATE DATABASE db\_name;\\
+                DROP DATABASE db\_name;\\
+                USE db\_name; -- use a database\\
+                SHOW TABLES;\\
+                DESCRIBE table\_name; -- show table structure\\
+                \hline
+                -- Create Table\\
+                CREATE TABLE table\_name (\\
+                \hspace{1em}id INT AUTO\_INCREMENT PRIMARY KEY,\\
+                \hspace{1em}name VARCHAR(255) NOT NULL,\\
+                \hspace{1em}user\_id INT NOT NULL,\\
+                \hspace{1em}FOREIGN KEY (user\_id) REFERENCES users(id)\\
+                );\\
+                \hline
+                -- Modify tables\\
+                ALTER TABLE table\_name ADD COLUMN column\_name VARCHAR(255);\\
+                ALTER TABLE table\_name MODIFY COLUMN column\_name VARCHAR(255);\\
+                ALTER TABLE table\_name DROP COLUMN column\_name;\\
+                DROP TABLE table\_name;\\
+                \hline
+                -- Insert Data\\
+                INSERT INTO table\_name (name, user\_id) VALUES\\
+                \hspace{1em}('John', 1),\\
+                \hspace{1em}('Jane', 2);\\
+                \hline
+                -- Update Data\\
+                UPDATE table\_name SET name = 'Jack' WHERE id = 1;\\
+                \hline
+                -- Select Data\\
+                SELECT COUNT(*) FROM table\_name;\\
+                LEFT JOIN users ON table\_name.user\_id = users.id
+                WHERE table\_name.id = 1;\\
+                GROUP BY column\_name
+                HAVING COUNT(*) > 1;\\
+                ORDER BY column\_name ASC;\\
+                \hline
+            \end{tabular}\\
+            \text{Separation of Concerns (SoC)}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{How to achieve SoC}\\
+                1. Decomposition. Break down the program into parts to minimize functionality overlap.\\
+                2. Modularity. Encapsulate each part of the program into modules. Using interfaces to communicate between modules.\\
+                3. Layering. Organize modules into layers. Each layer has a specific responsibility. Layers are logically organized and loosely coupled through interfaces.\\
+                \hline
+                \textbf{Example layers in a web application}\\
+                1. Presentation Layer. User interface, user input, and output.\\
+                2. Business Logic Layer. Application logic, rules, and calculations.\\
+                3. Data Access Layer. Database access, data retrieval, and storage.\\
+                \hline
+                \textbf{Model-View-Controller (MVC)}\\
+                \textbf{Model} - Represents the data, the business logic, and the rules of the application.\\
+                \textbf{View} - Represents the user interface.\\
+                \textbf{Controller} - Acts as an interface between Model and View.\\
+                \hline
+                \textbf{Benefits of SoC}\\
+                \textbf{1. Reduces complexity.} Simplifies large applications by breaking them into smaller units.
+                \textbf{2. Support DRY (Don't Repeat Yourself).} Encourages code reuse and prevents redundancy.\\
+                \textbf{3. Improves Portability.} Facilitates adaptation to diverse hardware by separating concerns.\\
+                \textbf{4. Enhances Maintainability and Testability.} Easier testing and error fixing due to less integrated sections.\\
+                \hline
+            \end{tabular}\\
+            \text{TCP/IP Layers, Protocols, Communication}\\
+            \begin{tabular}{|m{1.5cm}|m{2.6cm}|m{1.1cm}|}
+                \hline
+                \textbf{Layer} & \textbf{Protocols} & \textbf{Comm.}\\
+                \hline
+                \textbf{Application} & HTTP, HTTPS, FTP, SMTP, DNS & Message\\
+                \hline
+                \textbf{Transport} & TCP, UDP & Segment\\
+                \hline
+                \textbf{Internet} & IP & Datagram\\
+                \hline
+                \textbf{Link} & Ethernet, Wireless, ADSL & Frame\\
+                \hline
+                \textbf{Physical} & Hardware (e.g., wires, Wi-Fi) & Bits\\
+                \hline
+            \end{tabular}\\
+            \text{NO SQL Databases}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Key-Value Stores} - Redis, DynamoDB\\
+                \textbf{Document Stores} - MongoDB, CouchDB\\
+                \textbf{Column Stores} - Cassandra, HBase\\
+                \textbf{Graph Databases} - Neo4j, ArangoDB\\
+                \hline
+                \textbf{CAP Theorem} - Consistency, Availability, Partition Tolerance. A distributed system can only guarantee two of these three properties at the same time.\\
+                \textbf{BASE} - Basically Available, Soft state, Eventually consistent. A set of properties that a distributed system can guarantee.\\
+                \hline
+            \end{tabular}
+        \end{gather*}
+        \begin{gather*}
+            \text{SQL vs NoSQL}\\
+            \begin{tabular}{|m{2.8cm}|m{2.8cm}|}
+                \hline
+                \textbf{SQL (RDBMS)} & \textbf{NoSQL} \\
+                \hline
+                Uses structured schema with predefined tables & Uses flexible schema, allows unstructured or semi-structured data \\
+                \hline
+                Follows ACID properties (strong consistency) & Often BASE-compliant (eventual consistency) \\
+                \hline
+                Best for relational data and complex queries & Best for large-scale, distributed, or rapidly changing data \\
+                \hline
+                Example: MySQL, PostgreSQL & Example: MongoDB, Cassandra \\
+                \hline
+                Strong data integrity and validation & Better scalability and performance for big data \\
+                \hline
+            \end{tabular}\\
+            \text{Handshaking}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Handshaking} - The process of negotiation between two parties to establish a connection.\\
+                \textbf{Three-way Handshake} - A method used in a TCP/IP network to create a connection between a local host/client and server.\\
+                \textbf{SYN} - Synchronize sequence numbers. Client sends a SYN to the server to initiate a connection.\\
+                \textbf{ACK} - Acknowledge the received SYN. Server sends an ACK to the client to acknowledge the SYN.\\
+                \textbf{FIN} - Finish the connection. Client sends a FIN to the server to close the connection.\\
+                \hline
+            \end{tabular}\\
+            \text{SQL Injection}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{SQL Injection} - A type of security vulnerability that allows attackers to interfere with the queries an application makes to its database. It can be used to view, modify, or delete data.\\
+                \textbf{Prevention} - Use prepared statements (also known as parameterized queries) and input validation to avoid inserting user input directly into SQL statements.\\
+                \textbf{Example}\\
+                let query = "INSERT INTO users (user\_name, email) VALUES (?, ?)";\\
+                let query\_parameters = [req.body.name, req.body.email];\\
+                db.query(query, query\_parameters, (err, result) => { ... });\\
+                \hline
+            \end{tabular}\\
+            \text{HTTP vs HTTPS}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{HTTP} - HyperText Transfer Protocol. A protocol for transferring hypertext requests and information between servers and browsers. The problem with HTTP is that it is not secure, because the data can be read by anyone in the chain of communication.\\
+                \textbf{HTTPS} - HyperText Transfer Protocol Secure. Encrypted HTTP.\\
+                \textbf{Difference} - HTTPS uses SSL/TLS to encrypt the data transmitted over the network.\\
+                \textbf{SSL/TLS} - Secure Sockets Layer/Transport Layer Security. Protocols that provide secure communication over a computer network.\\
+                \textbf{Benefits} - HTTPS provides data integrity, confidentiality, and authentication.\\
+                \hline
+            \end{tabular}
+        \end{gather*}
+    \end{multicols}
+\end{document}

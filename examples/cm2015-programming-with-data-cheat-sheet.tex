@@ -1,0 +1,713 @@
+\documentclass[10pt,a4paper]{article}
+
+% Set page margins
+\usepackage[margin=0.5cm]{geometry}
+
+% For using small fonts
+\usepackage{microtype}
+\usepackage{amsmath} % For math formulas
+\usepackage{color} % For coloring cells
+\usepackage{array} % For centering in tabular
+\usepackage{tikz, wasysym}
+\usetikzlibrary{automata,positioning}
+% For 3-column layout
+\usepackage{multicol}
+\setlength{\columnsep}{0.2cm}
+
+\usepackage{stmaryrd}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+
+\begin{document}
+    \scriptsize
+    \begin{multicols}{3}
+        \noindent % Prevents indenting the first line of each column
+        \begin{gather*}
+            \textbf{Development Environment Setup}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Jupyter Notebook}: Interactive web-based environment for Python code, documentation, and visualization.\\
+                \textbf{Local Installation}: Anaconda/Miniconda distribution provides Jupyter, Python, and data science libraries.\\
+                \textbf{University Environment}: Pre-configured cloud-based Jupyter system accessible via browser.\\
+                \textbf{IDEs}: PyCharm, VSCode, Spyder for advanced development.\\
+                \textbf{Package Managers}: pip (Python), conda (Anaconda) for installing libraries.\\
+                \textbf{Virtual Environments}: Isolated Python environments (venv, conda env) for project dependencies.\\
+                \textbf{Basic Python Syntax}: Variables (x = 5), operators (+, -, *, /, \%, **), print() function.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Variables, Control Flow and Functions}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Built-in Types}: int (integers), float (decimal numbers), str (text), bool (True/False), list (ordered collection).\\
+                \textbf{Conditional Statements}: if, elif, else for program branching based on conditions.\\
+                \textbf{Comparison Operators}: == (equal), != (not equal), <, >, <=, >= for comparisons.\\
+                \textbf{Logical Operators}: and, or, not for combining conditions.\\
+                \textbf{Loops}: for loop (iterate over sequences), while loop (repeat while condition true).\\
+                \textbf{Functions}: def function\_name(): to define reusable code blocks. return statement for output.\\
+                \textbf{Built-in Functions}: len(), sum(), max(), min(), range(), enumerate(), zip().\\
+                \textbf{Module Import}: import numpy as np, from math import sqrt.\\
+                \textbf{NumPy/SciPy}: Scientific computing libraries for arrays, statistics, and mathematical operations.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Python Built-in Data Structures}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Lists}: Ordered, mutable sequences [1, 2, 3]. Duplicates allowed. Methods: append(), extend(), pop(), remove(), insert().\\
+                \textbf{Tuples}: Ordered, immutable sequences (1, 2, 3). Fixed size, hashable. Used for coordinates, database records.\\
+                \textbf{Dictionaries}: Unordered, mutable key-value pairs \{'key': 'value'\}. Keys must be hashable. Methods: keys(), values(), items(), get().\\
+                \textbf{Sets}: Unordered, mutable collection of unique elements \{1, 2, 3\}. No duplicates. Operations: add(), remove(), discard(), clear().\\
+                \textbf{Strings}: Immutable sequences of characters "hello". Methods: split(), join(), strip(), replace(), find().\\
+                \hline
+            \end{tabular}\\
+            \textbf{Data Structure Comparison}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Mutability}: Lists, dicts, sets are mutable. Tuples, strings are immutable.\\
+                \textbf{Ordering}: Lists, tuples maintain insertion order. Sets don't guarantee order. Dicts maintain insertion order (Python 3.7+).\\
+                \textbf{Indexing}: Lists, tuples support indexing [0]. Dicts use keys ['key']. Sets don't support indexing.\\
+                \textbf{Duplicates}: Lists, tuples allow duplicates. Sets, dict keys don't allow duplicates.\\
+                \textbf{Use Cases}: Lists for sequences, tuples for immutable data, dicts for mappings, sets for unique collections.\\
+                \textbf{Performance}: Lists O(1) append, O(n) search. Dicts/sets O(1) average for add/search. Tuples slightly faster than lists.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Set Operations}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Union}: s1 | s2 or s1.union(s2) - all elements from both sets.\\
+                \textbf{Intersection}: s1 \& s2 or s1.intersection(s2) - common elements only.\\
+                \textbf{Difference}: s1 - s2 or s1.difference(s2) - elements in s1 but not in s2.\\
+                \textbf{Symmetric Difference}: s1 \textasciicircum{} s2 or s1.symmetric\_difference(s2) - elements in either set but not both.\\
+                \textbf{Subset}: s1 <= s2 or s1.issubset(s2) - all s1 elements are in s2.\\
+                \textbf{Superset}: s1 >= s2 or s1.issuperset(s2) - s1 contains all s2 elements.\\
+                \textbf{Disjoint}: s1.isdisjoint(s2) - no common elements.\\
+                \textbf{Update Operations}: update(s2), intersection\_update(s2), difference\_update(s2) - modify original set.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Advanced Data Structures}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{NumPy Arrays}: Homogeneous, efficient arrays. np.array(), indexing, slicing, broadcasting.\\
+                \textbf{List Comprehensions}: [x**2 for x in range(10)] for concise list creation.\\
+                \textbf{Dict Comprehensions}: \{k: v for k, v in items\} for creating dictionaries.\\
+                \textbf{Set Comprehensions}: \{x for x in data if condition\} for creating sets.\\
+                \textbf{Type Conversion}: int(), float(), str(), list(), tuple(), set(), dict() for converting between types.\\
+                \textbf{Text Processing}: String methods (split(), join(), strip(), replace()), regular expressions (re module).\\
+                \textbf{Basic NLP}: Tokenization, word counting, frequency analysis, text cleaning, case normalization.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Natural Language Processing (NLP)}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Text Preprocessing}: Lowercasing, removing punctuation, whitespace normalization, special character handling.\\
+                \textbf{Tokenization}: Breaking text into words/sentences. split(), nltk.word\_tokenize(), spacy tokenizer.\\
+                \textbf{Stop Words}: Common words (the, and, is) removal. nltk.corpus.stopwords, spacy.lang.en.stop\_words.\\
+                \textbf{Stemming}: Reducing words to root form. PorterStemmer, SnowballStemmer from nltk.\\
+                \textbf{Lemmatization}: Converting to dictionary form. WordNetLemmatizer (nltk), spacy lemmatizer.\\
+                \textbf{N-grams}: Word sequences. Bigrams, trigrams for context analysis.\\
+                \textbf{Bag of Words}: Document representation as word frequency vectors.\\
+                \textbf{TF-IDF}: Term Frequency-Inverse Document Frequency for document importance weighting.\\
+                \hline
+            \end{tabular}\\
+            \textbf{NLP Libraries and Tools}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{NLTK}: Natural Language Toolkit. Comprehensive NLP library with corpora, tokenizers, POS taggers.\\
+                \textbf{spaCy}: Industrial-strength NLP. Fast tokenization, NER, dependency parsing, pre-trained models.\\
+                \textbf{TextBlob}: Simple NLP tasks. Sentiment analysis, noun phrase extraction, language detection.\\
+                \textbf{Gensim}: Topic modeling, word2vec, doc2vec, LDA (Latent Dirichlet Allocation).\\
+                \textbf{scikit-learn}: Text vectorization (CountVectorizer, TfidfVectorizer), text classification.\\
+                \textbf{Regular Expressions}: re module for pattern matching, text extraction, validation.\\
+                \textbf{Word Embeddings}: Word2Vec, GloVe, FastText for semantic word representations.\\
+                \textbf{Sentiment Analysis}: Polarity and subjectivity scoring, emotion detection.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Text Analysis Techniques}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Word Frequency}: Counter from collections, most\_common(), frequency distributions.\\
+                \textbf{Word Clouds}: Visual representation of word frequency. wordcloud library.\\
+                \textbf{Named Entity Recognition}: Identifying persons, organizations, locations in text.\\
+                \textbf{Part-of-Speech Tagging}: Identifying grammatical roles (noun, verb, adjective).\\
+                \textbf{Similarity Measures}: Cosine similarity, Jaccard similarity for text comparison.\\
+                \textbf{Text Classification}: Supervised learning for categorizing documents (spam detection, topic classification).\\
+                \textbf{Language Detection}: Identifying text language. langdetect, TextBlob.\\
+                \textbf{Text Summarization}: Extractive and abstractive summarization techniques.\\
+                \hline
+            \end{tabular}\\
+            \textbf{File I/O and Data Formats}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{File Operations}: open(), read(), write(), close() for basic file handling. Context managers (with statement).\\
+                \textbf{CSV Format}: Comma-separated values. csv module: csv.reader(), csv.writer(), csv.DictReader().\\
+                \textbf{JSON Format}: JavaScript Object Notation. json module: json.load(), json.dump(), json.loads(), json.dumps().\\
+                \textbf{Pandas I/O}: pd.read\_csv(), pd.to\_csv(), pd.read\_json(), pd.to\_json() for DataFrame operations.\\
+                \textbf{Data Cleaning}: Handling missing values, removing duplicates, standardizing formats.\\
+                \textbf{File Paths}: os.path module, pathlib for cross-platform path handling.\\
+                \textbf{Text Files}: Reading line by line, processing large files efficiently.\\
+                \textbf{Error Handling}: try/except blocks for robust file operations.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Web Data Retrieval}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{HTTP Protocol}: Client-server communication. GET, POST, PUT, DELETE methods.\\
+                \textbf{Requests Library}: requests.get(), requests.post() for HTTP requests. Status codes (200, 404, 500).\\
+                \textbf{URL Structure}: Protocol, domain, path, query parameters, fragments.\\
+                \textbf{Response Handling}: .text (string), .json() (parsed JSON), .content (bytes).\\
+                \textbf{HTML Parsing}: BeautifulSoup library for extracting data from HTML documents.\\
+                \textbf{APIs}: RESTful APIs, authentication (API keys, tokens), rate limiting.\\
+                \textbf{Web Scraping}: robots.txt, ethical considerations, parsing structured data.\\
+                \textbf{Headers}: User-Agent, Accept, Authorization for request customization.\\
+                \textbf{Error Handling}: Network timeouts, connection errors, HTTP error responses.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Database Operations and SQL}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Relational Databases}: Tables, rows, columns, primary keys, foreign keys, relationships.\\
+                \textbf{SQL Basics}: SELECT, FROM, WHERE, ORDER BY, GROUP BY, HAVING clauses.\\
+                \textbf{Data Types}: INTEGER, TEXT, REAL, BOOLEAN, DATE in SQL.\\
+                \textbf{CRUD Operations}: CREATE, READ (SELECT), UPDATE, DELETE for data manipulation.\\
+                \textbf{Python DB Libraries}: sqlite3 (built-in), SQLAlchemy (ORM), pandas.read\_sql().\\
+                \textbf{Connection Management}: connect(), cursor(), execute(), fetchall(), commit(), close().\\
+                \textbf{Joins}: INNER JOIN, LEFT JOIN, RIGHT JOIN for combining tables.\\
+                \textbf{Aggregation}: COUNT(), SUM(), AVG(), MIN(), MAX() functions.\\
+                \textbf{Parameterized Queries}: Preventing SQL injection with placeholders.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Data Cleaning Techniques}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Missing Data}: Identification (isna(), isnull()), removal (dropna()), imputation (fillna()).\\
+                \textbf{Interpolation}: Linear, polynomial, spline interpolation for missing values.\\
+                \textbf{Outlier Detection}: Statistical methods (IQR, z-score), visualization (box plots).\\
+                \textbf{Data Validation}: Type checking, range validation, format verification.\\
+                \textbf{Duplicate Removal}: drop\_duplicates(), identifying and handling duplicate records.\\
+                \textbf{Data Transformation}: Normalization, standardization, encoding categorical variables.\\
+                \textbf{Exception Handling}: try/except/finally blocks for robust error management.\\
+                \textbf{Data Quality Assessment}: Completeness, accuracy, consistency, validity metrics.\\
+                \textbf{Text Cleaning}: Remove punctuation, convert case, handle special characters.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Data Processing Pipelines}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Pipeline Concept}: Sequential data transformation steps from raw to analysis-ready data.\\
+                \textbf{Modular Design}: Breaking complex processes into simple, testable functions.\\
+                \textbf{Function Composition}: Chaining functions, method chaining in pandas.\\
+                \textbf{Data Validation}: Input/output validation at each pipeline stage.\\
+                \textbf{Error Propagation}: Handling failures gracefully, logging errors.\\
+                \textbf{Unit Testing}: Testing individual pipeline components with unittest, pytest.\\
+                \textbf{Test Cases}: Normal cases, edge cases, error conditions, mock data.\\
+                \textbf{Assertions}: assertEqual(), assertTrue(), assertRaises() for test verification.\\
+                \textbf{Test-Driven Development}: Writing tests before implementation.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Data Visualization}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Matplotlib}: plt.plot(), plt.scatter(), plt.bar(), plt.hist() for basic plotting.\\
+                \textbf{Plot Types}: Line plots (trends), scatter plots (relationships), bar charts (categories), histograms (distributions).\\
+                \textbf{Seaborn}: Statistical plotting library built on matplotlib. sns.scatterplot(), sns.heatmap().\\
+                \textbf{Plot Elements}: Titles, labels, legends, axes, grids for clarity and context.\\
+                \textbf{Color and Style}: Color palettes, line styles, marker styles for visual distinction.\\
+                \textbf{Error Bars}: Standard deviation, confidence intervals, error representation.\\
+                \textbf{Subplots}: Multiple plots in one figure (plt.subplot(), fig.add\_subplot()).\\
+                \textbf{Data Communication}: Choosing appropriate visualizations for data types and audience.\\
+                \textbf{Interactive Plots}: Plotly, bokeh for web-based interactive visualizations.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+    \end{multicols}
+    \endpage
+    \begin{multicols}{3}
+        \noindent % Prevents indenting the first line of each column
+        \begin{gather*}
+            \textbf{Version Control with Git}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Git Basics}: Distributed version control system for tracking code changes.\\
+                \textbf{Repository}: git init (create), git clone (copy remote repo) for project initialization.\\
+                \textbf{Basic Workflow}: git add (stage), git commit (save snapshot), git push (upload changes).\\
+                \textbf{Status and History}: git status (check changes), git log (view history), git diff (see differences).\\
+                \textbf{Branching}: git branch (create branch), git checkout/switch (change branch), git merge (combine branches).\\
+                \textbf{Remote Repositories}: git remote, git pull (download changes), git fetch (get updates).\\
+                \textbf{Collaboration}: Forking, pull requests, code reviews, conflict resolution.\\
+                \textbf{Best Practices}: Meaningful commit messages, frequent commits, atomic changes.\\
+                \textbf{GitHub/GitLab}: Web-based platforms for hosting and collaboration.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Python Data Science Libraries}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{NumPy}: Numerical arrays, mathematical operations, broadcasting, linear algebra.\\
+                \textbf{Pandas}: DataFrames, Series, data manipulation, groupby operations, pivot tables.\\
+                \textbf{Matplotlib}: 2D plotting, customization, multiple plot types, publication-quality figures.\\
+                \textbf{Seaborn}: Statistical visualization, built-in themes, complex plot types.\\
+                \textbf{SciPy}: Scientific computing, statistics, optimization, signal processing.\\
+                \textbf{Requests}: HTTP library for web APIs, session management, authentication.\\
+                \textbf{BeautifulSoup}: HTML/XML parsing, web scraping, DOM navigation.\\
+                \textbf{Sqlite3}: Built-in database interface, lightweight SQL operations.\\
+                \textbf{JSON}: Built-in JSON handling, serialization/deserialization.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Programming Best Practices}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Code Style}: PEP 8 Python style guide, consistent naming conventions.\\
+                \textbf{Documentation}: Docstrings, comments, README files, inline documentation.\\
+                \textbf{Error Handling}: Specific exception handling, meaningful error messages.\\
+                \textbf{Code Organization}: Functions, modules, packages, separation of concerns.\\
+                \textbf{Testing}: Unit tests, integration tests, test coverage, continuous testing.\\
+                \textbf{Code Review}: Peer review, collaborative development, feedback incorporation.\\
+                \textbf{Version Control}: Regular commits, meaningful messages, branch management.\\
+                \textbf{Security}: Input validation, secure API usage, credential management.\\
+                \textbf{Performance}: Algorithm efficiency, memory usage, profiling tools.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Data Analysis Workflow}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{1. Problem Definition}: Clearly define research questions and objectives.\\
+                \textbf{2. Data Collection}: Gather data from files, APIs, databases, web scraping.\\
+                \textbf{3. Data Exploration}: Initial inspection, summary statistics, data profiling.\\
+                \textbf{4. Data Cleaning}: Handle missing values, outliers, inconsistencies.\\
+                \textbf{5. Data Transformation}: Reshape, aggregate, merge, feature engineering.\\
+                \textbf{6. Analysis}: Statistical analysis, pattern detection, hypothesis testing.\\
+                \textbf{7. Visualization}: Create meaningful plots and charts for insights.\\
+                \textbf{8. Interpretation}: Draw conclusions, validate findings, communicate results.\\
+                \textbf{9. Documentation}: Document process, code, and findings for reproducibility.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Common Data Formats}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{CSV}: Comma-separated values, tabular data, widely supported, human-readable.\\
+                \textbf{JSON}: JavaScript Object Notation, hierarchical data, web APIs, nested structures.\\
+                \textbf{XML}: Extensible Markup Language, structured documents, metadata support.\\
+                \textbf{Excel}: Spreadsheet format, multiple sheets, formulas, business data.\\
+                \textbf{Parquet}: Columnar storage, efficient compression, big data analytics.\\
+                \textbf{SQL Databases}: Relational data, ACID properties, complex queries.\\
+                \textbf{NoSQL}: Document stores (MongoDB), key-value (Redis), graph databases.\\
+                \textbf{HDF5}: Hierarchical data format, scientific data, large datasets.\\
+                \textbf{Text Files}: Plain text, log files, unstructured data.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Statistical Operations}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Descriptive Stats}: mean(), median(), mode(), std(), var(), quantile().\\
+                \textbf{Distribution}: Normal, uniform, binomial distributions, probability density functions.\\
+                \textbf{Correlation}: Pearson, Spearman correlation coefficients, correlation matrices.\\
+                \textbf{Hypothesis Testing}: t-tests, chi-square tests, ANOVA, p-values.\\
+                \textbf{Confidence Intervals}: Margin of error, confidence levels, statistical significance.\\
+                \textbf{Regression}: Linear regression, multiple regression, model fitting.\\
+                \textbf{Sampling}: Random sampling, stratified sampling, sample size calculation.\\
+                \textbf{Time Series}: Trend analysis, seasonality, moving averages.\\
+                \textbf{Grouping}: Group by operations, aggregation functions, pivot operations.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Pandas Operations}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{DataFrame Creation}: pd.DataFrame(), from\_dict(), from\_csv(), from\_json().\\
+                \textbf{Data Selection}: df['column'], df.loc[], df.iloc[], boolean indexing.\\
+                \textbf{Filtering}: df[df['col'] > value], query() method, multiple conditions.\\
+                \textbf{Sorting}: sort\_values(), sort\_index(), ascending/descending order.\\
+                \textbf{Grouping}: groupby(), agg(), transform(), apply() for group operations.\\
+                \textbf{Merging}: merge(), join(), concat() for combining DataFrames.\\
+                \textbf{Reshaping}: pivot(), melt(), stack(), unstack() for data transformation.\\
+                \textbf{String Operations}: str.contains(), str.replace(), str.split() for text data.\\
+                \textbf{Date/Time}: pd.to\_datetime(), dt accessor, time series operations.\\
+                \hline
+            \end{tabular}\\
+            \textbf{NumPy Array Operations}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Array Creation}: np.array(), np.zeros(), np.ones(), np.arange(), np.linspace().\\
+                \textbf{Indexing}: arr[0], arr[1:5], arr[:, 0] for multi-dimensional arrays.\\
+                \textbf{Shape Operations}: reshape(), transpose(), flatten(), squeeze().\\
+                \textbf{Mathematical}: np.add(), np.multiply(), np.sqrt(), element-wise operations.\\
+                \textbf{Broadcasting}: Operations between arrays of different shapes.\\
+                \textbf{Aggregation}: np.sum(), np.mean(), np.max(), axis parameter for dimensions.\\
+                \textbf{Boolean Operations}: np.where(), boolean indexing, logical operations.\\
+                \textbf{Linear Algebra}: np.dot(), np.linalg.inv(), matrix operations.\\
+                \textbf{Random Numbers}: np.random.rand(), np.random.normal(), seed setting.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Error Handling and Debugging}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Exception Types}: ValueError, TypeError, KeyError, FileNotFoundError, IndexError.\\
+                \textbf{Try-Except}: try/except/else/finally blocks for error management.\\
+                \textbf{Raising Exceptions}: raise ValueError("message") for custom errors.\\
+                \textbf{Debugging Tools}: print() statements, logging module, pdb debugger.\\
+                \textbf{Assertions}: assert statements for debugging and validation.\\
+                \textbf{Logging}: logging.info(), logging.error(), log levels and configuration.\\
+                \textbf{Code Profiling}: timeit module, cProfile for performance analysis.\\
+                \textbf{IDE Debugging}: Breakpoints, step-through debugging, variable inspection.\\
+                \textbf{Testing Frameworks}: unittest, pytest, doctest for automated testing.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Web APIs and Data Sources}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{REST APIs}: GET, POST, PUT, DELETE methods, JSON responses.\\
+                \textbf{Authentication}: API keys, OAuth tokens, bearer tokens in headers.\\
+                \textbf{Rate Limiting}: Throttling requests, retry logic, exponential backoff.\\
+                \textbf{API Documentation}: Understanding endpoints, parameters, response formats.\\
+                \textbf{Public APIs}: Weather data, social media, financial data, government datasets.\\
+                \textbf{Web Scraping Ethics}: robots.txt, terms of service, respectful scraping.\\
+                \textbf{HTML Structure}: Tags, attributes, CSS selectors, XPath.\\
+                \textbf{Session Management}: cookies, persistent connections, login handling.\\
+                \textbf{Data Parsing}: XML parsing, regex patterns, structured data extraction.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Performance Optimization}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Algorithm Efficiency}: Time complexity (O notation), space complexity.\\
+                \textbf{Vectorization}: NumPy/Pandas vectorized operations vs loops.\\
+                \textbf{Memory Management}: Efficient data types, memory profiling, garbage collection.\\
+                \textbf{Lazy Evaluation}: Generators, iterators for large datasets.\\
+                \textbf{Parallel Processing}: multiprocessing, threading, async operations.\\
+                \textbf{Caching}: Storing computed results, memoization, disk caching.\\
+                \textbf{Database Optimization}: Indexing, query optimization, connection pooling.\\
+                \textbf{Code Profiling}: Identifying bottlenecks, timing analysis.\\
+                \textbf{Data Chunking}: Processing large files in smaller pieces.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Project Organization}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Directory Structure}: Separate data/, src/, tests/, docs/ folders.\\
+                \textbf{Configuration Files}: requirements.txt, environment.yml, .gitignore.\\
+                \textbf{Code Modules}: Separating functions into logical modules and packages.\\
+                \textbf{Documentation}: README.md, docstrings, API documentation.\\
+                \textbf{Data Management}: Raw data, processed data, backup strategies.\\
+                \textbf{Environment Setup}: Virtual environments, dependency management.\\
+                \textbf{Reproducibility}: Fixed random seeds, version pinning, containerization.\\
+                \textbf{Collaboration}: Code sharing, team workflows, code reviews.\\
+                \textbf{Deployment}: Sharing analysis, creating reports, presenting results.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Diachronic Text Analysis Methods}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Limitations of Simple Metrics}: Average sentence length ignores content, context, genre changes, and stylistic variations over time.\\
+                \textbf{Lexical Diversity}: Type-token ratio (TTR), moving-average TTR, Yule's K for vocabulary richness analysis.\\
+                \textbf{Semantic Change Detection}: Word embedding models (Word2Vec, BERT) to track meaning shifts over time periods.\\
+                \textbf{Topic Modeling}: Latent Dirichlet Allocation (LDA), Dynamic Topic Models for theme evolution tracking.\\
+                \textbf{Stylometric Analysis}: Authorship attribution, writing style patterns, syntactic complexity measures.\\
+                \textbf{N-gram Evolution}: Tracking phrase frequency changes, collocational shifts, linguistic pattern evolution.\\
+                \textbf{Sentiment Evolution}: Temporal sentiment analysis, emotional tone changes across time periods.\\
+                \textbf{Network Analysis}: Co-occurrence networks, semantic networks, relationship mapping over time.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Corpus Linguistics Methods}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Corpus Preparation}: Text normalization, metadata extraction, temporal stratification by decades/periods.\\
+                \textbf{Keyword Analysis}: Distinctive words per time period, statistical significance testing (chi-square, log-likelihood).\\
+                \textbf{Collocation Analysis}: Word association patterns, mutual information, t-score for phrase strength.\\
+                \textbf{Concordance Analysis}: KWIC (Key Word In Context) for usage pattern examination.\\
+                \textbf{Frequency Profiling}: Temporal frequency tracking, statistical significance of changes.\\
+                \textbf{Register Analysis}: Formal vs informal language shifts, genre-specific changes.\\
+                \textbf{Grammatical Evolution}: POS tag frequency changes, syntactic pattern shifts over time.\\
+                \textbf{Cultural Keywords}: Culture-specific term emergence, political/social vocabulary evolution.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+    \end{multicols}
+    \endpage
+    \begin{multicols}{3}
+        \noindent % Prevents indenting the first line of each column
+        \begin{gather*}
+            \textbf{NLP Method Comparison}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Simple Metrics (Sentence Length)}: Pros - Easy to compute, consistent. Cons - Ignores semantics, context-insensitive, genre-dependent.\\
+                \textbf{Topic Modeling}: Pros - Reveals themes, unsupervised. Cons - Parameter-sensitive, interpretation subjective, requires large corpora.\\
+                \textbf{Word Embeddings}: Pros - Captures semantics, quantifies meaning shifts. Cons - Computationally expensive, requires sufficient data per period.\\
+                \textbf{N-gram Analysis}: Pros - Preserves context, tracks phrases. Cons - Sparse data problem, exponential growth with n.\\
+                \textbf{Stylometry}: Pros - Author-independent style, robust features. Cons - Genre-sensitive, requires feature selection expertise.\\
+                \textbf{Keyword Analysis}: Pros - Statistically grounded, interpretable. Cons - May miss subtle changes, sensitive to corpus balance.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Application Areas}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Historical Linguistics}: Language evolution, semantic change, grammaticalization processes.\\
+                \textbf{Digital Humanities}: Literary analysis, cultural studies, historical document analysis.\\
+                \textbf{Political Science}: Policy discourse evolution, ideological shifts, campaign rhetoric analysis.\\
+                \textbf{Journalism Studies}: Media bias detection, news language evolution, framing analysis.\\
+                \textbf{Social Media Analysis}: Trend detection, viral content analysis, community language patterns.\\
+                \textbf{Legal Studies}: Legal language evolution, case law analysis, regulatory text changes.\\
+                \textbf{Business Intelligence}: Brand sentiment tracking, customer feedback evolution, market research.\\
+                \textbf{Academic Research}: Citation analysis, terminology evolution, interdisciplinary communication.\\
+                \hline
+            \end{tabular}\\
+            \textbf{TF-IDF (Term Frequency-Inverse Document Frequency)}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Formula}: TF-IDF(t,d) = TF(t,d) × IDF(t) = (count of t in d / total words in d) × log(N / documents containing t).\\
+                \textbf{TF Component}: Term Frequency measures how often a word appears in a document. Higher frequency = more important to that document.\\
+                \textbf{IDF Component}: Inverse Document Frequency penalizes common words across corpus. Rare words get higher scores.\\
+                \textbf{Normalization}: Often normalized by document length to prevent bias toward longer documents.\\
+                \textbf{Variants}: Log normalization, sublinear TF scaling, smooth IDF to handle zero division.\\
+                \textbf{Implementation}: sklearn.TfidfVectorizer(), gensim.TfidfModel() for Python implementation.\\
+                \textbf{Limitations}: Ignores word order, semantic relationships, doesn't handle synonyms or polysemy.\\
+                \textbf{Preprocessing}: Requires tokenization, stop word removal, stemming/lemmatization for best results.\\
+                \hline
+            \end{tabular}\\
+            \textbf{TF-IDF Applications}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Document Similarity}: Cosine similarity between TF-IDF vectors for finding similar documents.\\
+                \textbf{Information Retrieval}: Search engines use TF-IDF for ranking document relevance to queries.\\
+                \textbf{Text Classification}: Feature extraction for machine learning classifiers (SVM, Naive Bayes).\\
+                \textbf{Keyword Extraction}: High TF-IDF scores identify important terms in documents.\\
+                \textbf{Topic Modeling}: Preprocessing step for LDA, used to weight terms by importance.\\
+                \textbf{Clustering}: Document clustering based on TF-IDF feature vectors.\\
+                \textbf{Summarization}: Sentence ranking for extractive summarization systems.\\
+                \textbf{Recommendation Systems}: Content-based filtering using document-term matrices.\\
+                \textbf{Plagiarism Detection}: Comparing TF-IDF profiles to identify copied content.\\
+                \textbf{SEO Analysis}: Identifying important keywords for web content optimization.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Data Cleaning Pipeline}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{1. Data Assessment}: Inventory all data sources (CSV, JSON, Excel, databases), identify formats and schemas.\\
+                \textbf{2. Data Integration}: Merge online/offline sources, standardize column names, resolve schema conflicts.\\
+                \textbf{3. Quality Analysis}: Profile data completeness, identify missing patterns, detect duplicates and outliers.\\
+                \textbf{4. Standardization}: Normalize date formats, currency values, product codes, customer identifiers.\\
+                \textbf{5. Missing Data Strategy}: Choose removal vs imputation based on missingness patterns and business impact.\\
+                \textbf{6. Validation Rules}: Implement business logic checks (sales > 0, valid dates, product existence).\\
+                \textbf{7. Documentation}: Log all transformations, maintain data lineage, create processing reports.\\
+                \textbf{8. Output Structure}: Create analysis-ready datasets with consistent schema and metadata.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Python Implementation Framework}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Libraries}: pandas, numpy, datetime, logging, pathlib for core functionality.\\
+                \textbf{Data Loading}: pd.read\_csv(), pd.read\_excel(), pd.read\_json() with error handling.\\
+                \textbf{Schema Harmonization}: Column mapping dictionaries, data type conversion functions.\\
+                \textbf{Missing Data Detection}: df.isnull().sum(), df.info(), missingno library for visualization.\\
+                \textbf{Duplicate Handling}: df.drop\_duplicates(), custom duplicate detection logic.\\
+                \textbf{Data Validation}: Custom validation functions, assert statements, business rule checks.\\
+                \textbf{Logging}: Configure logging levels, track processing steps, error reporting.\\
+                \textbf{Modular Design}: Separate functions for each cleaning step, reusable components.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Missing Data Handling Strategies}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Complete Case Deletion}: Remove entire records with any missing values. Simple but reduces sample size.\\
+                \textbf{Pairwise Deletion}: Use available data for each analysis. Maximizes data use but complicates interpretation.\\
+                \textbf{Mean/Mode Imputation}: Replace missing with central tendency. Quick but ignores relationships.\\
+                \textbf{Regression Imputation}: Predict missing values using other variables. More sophisticated but assumes relationships.\\
+                \textbf{Forward/Backward Fill}: Use adjacent values for time series. Good for temporal data.\\
+                \textbf{Multiple Imputation}: Create multiple datasets with different imputations. Accounts for uncertainty.\\
+                \textbf{Business Rule Imputation}: Domain-specific logic (e.g., missing quantity = 1). Incorporates business knowledge.\\
+                \textbf{Indicator Variables}: Flag missing values while imputing. Preserves missingness information.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Advanced Data Quality Techniques}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Outlier Detection}: IQR method, Z-score, isolation forests for anomaly identification.\\
+                \textbf{Data Profiling}: Summary statistics, distribution analysis, correlation checks.\\
+                \textbf{Referential Integrity}: Check foreign key relationships, validate product/customer IDs.\\
+                \textbf{Temporal Consistency}: Verify chronological order, check for future dates, validate time zones.\\
+                \textbf{Business Rule Validation}: Sales amount > 0, quantity > 0, valid product categories.\\
+                \textbf{Cross-Source Validation}: Compare totals across sources, identify discrepancies.\\
+                \textbf{Data Lineage Tracking}: Maintain transformation history, enable reproducibility.\\
+                \textbf{Quality Metrics}: Completeness, accuracy, consistency, timeliness, validity measures.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Best Practices for Production Systems}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Error Handling}: Try-except blocks, graceful degradation, meaningful error messages.\\
+                \textbf{Configuration Management}: External config files, parameterized thresholds, environment variables.\\
+                \textbf{Testing Strategy}: Unit tests for functions, integration tests for pipelines, data validation tests.\\
+                \textbf{Monitoring}: Data quality dashboards, alert systems, processing time tracking.\\
+                \textbf{Scalability}: Chunk processing for large files, parallel processing, memory optimization.\\
+                \textbf{Version Control}: Track code changes, data schema evolution, processing rule updates.\\
+                \textbf{Documentation}: Code comments, processing decisions, data dictionary maintenance.\\
+                \textbf{Backup Strategy}: Original data preservation, intermediate stage saves, rollback procedures.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Critical Comparison: Missing Data Methods}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Removal Approach Pros}: Maintains data integrity, no assumptions about missing mechanism, simple implementation.\\
+                \textbf{Removal Approach Cons}: Reduces statistical power, potential bias if data not MCAR, loss of valuable information.\\
+                \textbf{Imputation Approach Pros}: Preserves sample size, utilizes available information, enables complete analysis.\\
+                \textbf{Imputation Approach Cons}: Introduces uncertainty, may bias results if assumptions wrong, reduces variance.\\
+                \textbf{Business Impact}: Removal safer for critical decisions, imputation better for trend analysis and forecasting.\\
+                \textbf{Data Type Considerations}: Numerical data suits statistical imputation, categorical needs business logic.\\
+                \textbf{Missingness Patterns}: Random missing favors imputation, systematic missing needs careful removal.\\
+                \textbf{Recommendation}: Hybrid approach - remove if >50\% missing, impute strategic variables, document decisions.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Year-End Analysis Considerations}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Seasonality Effects}: Account for holiday patterns, ensure representative sampling across months.\\
+                \textbf{Data Completeness}: Verify all channels/periods represented, check for systematic gaps.\\
+                \textbf{Currency/Inflation}: Standardize monetary values, consider price changes over time.\\
+                \textbf{Product Lifecycle}: Handle discontinued/new products, maintain consistent categorization.\\
+                \textbf{Customer Segmentation}: Preserve customer journey data, handle ID changes/merges.\\
+                \textbf{Regulatory Compliance}: Ensure data privacy, maintain audit trails, document decisions.\\
+                \textbf{Performance Metrics}: Define KPIs early, ensure data supports required calculations.\\
+                \textbf{Stakeholder Needs}: Consider different analysis requirements (finance, marketing, operations).\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+    \end{multicols}
+    \newpage
+    \begin{multicols}{2}
+        \noindent
+        \begin{gather*}
+            \textbf{Exploratory Data Analysis (EDA)}\\
+            \textbf{Five-Stage EDA Framework}\\
+            \begin{tabular}{|m{9cm}|}
+                \hline
+                \textbf{1. Explore All Facets}: Get high-level view of patterns, ranges, potential relationships across all variables.\\
+                \textbf{2. Check Expected Relationships}: Validate obvious connections (sanity checks) to build confidence in data quality.\\
+                \textbf{3. Identify Surprises}: Note patterns contradicting expectations; these motivate deeper analysis.\\
+                \textbf{4. Deep Dive for Hidden Structure}: Stratify, filter, transform to uncover mediators or subpopulation effects.\\
+                \textbf{5. Form Insights and Hypotheses}: Summarize findings as testable statements for subsequent analysis.\\
+                \hline
+            \end{tabular}\\
+            \textbf{EDA Plot Selection Guidelines}\\
+            \begin{tabular}{|m{9cm}|}
+                \hline
+                \textbf{Line Plots}: Time series, ordered sequences, trends over index.\\
+                \textbf{Scatter Plots}: Relationships between two numeric variables, correlation exploration.\\
+                \textbf{Bar Plots}: Comparisons across categories, sorted small samples, categorical distributions.\\
+                \textbf{Histograms}: Distribution shape, frequency of values, outlier detection.\\
+                \textbf{Box Plots}: Distribution summaries, outliers, comparing groups.\\
+                \textbf{Pair Plots}: Multiple variable relationships, correlation matrices.\\
+                \textbf{Heatmaps}: Correlation matrices, missing data patterns, feature relationships.\\
+                \textbf{Faceted Plots}: Stratified analysis, comparing subgroups, avoiding Simpson's paradox.\\
+                \hline
+            \end{tabular}\\
+            \textbf{EDA Best Practices}\\
+            \begin{tabular}{|m{9cm}|}
+                \hline
+                \textbf{Data Quality First}: Check missing values, outliers, inconsistent categories before visualization.\\
+                \textbf{Scale Awareness}: Normalize/standardize when comparing variables with different ranges.\\
+                \textbf{Stratification}: Group by categorical variables to reveal hidden patterns and avoid aggregation bias.\\
+                \textbf{Exact Column Names}: Use bracket notation for columns with spaces: df['max pulse'].\\
+                \textbf{Sample Size Caution}: Be careful with interpretation on small datasets; verify with statistics.\\
+                \textbf{Multiple Views}: Use different plot types for same data to reveal different aspects.\\
+                \textbf{Documentation}: Record observations and hypotheses for each visualization.\\
+                \textbf{Iterative Process}: Return to earlier stages when new patterns emerge.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Pandas EDA Patterns}\\
+            \begin{tabular}{|m{9cm}|}
+                \hline
+                \textbf{Quick Overview}: df.info(), df.describe(include='all'), df.shape for initial assessment.\\
+                \textbf{Data Types}: df.dtypes, df['col'].astype('category') for proper categorical handling.\\
+                \textbf{Missing Data}: df.isnull().sum(), df.dropna(), df.fillna() for completeness analysis.\\
+                \textbf{Sorting}: df.sort\_values('column') to reveal patterns in ordered data.\\
+                \textbf{Filtering}: df[df['col'] == value] for subset analysis.\\
+                \textbf{Grouping}: df.groupby('category') for stratified analysis.\\
+                \textbf{Correlations}: df.corr() for numeric relationship overview.\\
+                \textbf{Value Counts}: df['col'].value\_counts() for categorical distributions.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Common EDA Pitfalls}\\
+            \begin{tabular}{|m{9cm}|}
+                \hline
+                \textbf{Simpson's Paradox}: Aggregated data hiding subgroup patterns; always stratify by relevant variables.\\
+                \textbf{Scale Mismatch}: Different variable ranges obscuring relationships; normalize when comparing.\\
+                \textbf{Over-interpretation}: Drawing strong conclusions from small samples; supplement with statistical tests.\\
+                \textbf{Correlation vs Causation}: Assuming causal relationships from correlational patterns.\\
+                \textbf{Outlier Neglect}: Not investigating extreme values that may reveal important insights.\\
+                \textbf{Single Plot Bias}: Relying on one visualization type; use multiple perspectives.\\
+                \textbf{Missing Context}: Not considering domain knowledge when interpreting patterns.\\
+                \textbf{Premature Conclusions}: Stopping exploration after first interesting finding.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Advanced EDA Techniques}\\
+            \begin{tabular}{|m{9cm}|}
+                \hline
+                \textbf{Dimensionality Reduction}: PCA, t-SNE for high-dimensional data visualization.\\
+                \textbf{Statistical Smoothing}: LOWESS, regression lines to highlight trends without overfitting.\\
+                \textbf{Interactive Plots}: Plotly, Bokeh for exploratory interaction with large datasets.\\
+                \textbf{Automated EDA}: pandas-profiling, sweetviz for comprehensive automated reports.\\
+                \textbf{Feature Engineering}: Creating new variables during exploration to test hypotheses.\\
+                \textbf{Temporal Analysis}: Decomposition, seasonality detection for time series data.\\
+                \textbf{Geospatial EDA}: Maps, spatial clustering for location-based data.\\
+                \textbf{Text EDA}: Word clouds, n-gram analysis, topic modeling for textual data.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \textbf{Word2Vec Tokenization Example}\\
+        \begin{verbatim}
+import numpy as np, pandas as pd, nltk
+from nltk.tokenize import word_tokenize
+from gensim.models import Word2Vec
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Data preparation
+df = pd.DataFrame({
+    'review_text': ['amazing product great quality',
+                    'terrible build poor performance',
+                    'great value amazing service'],
+    'rating': [5, 1, 5]
+})
+
+# Tokenization
+sentences = [word_tokenize(t.lower()) for t in df['review_text']]
+
+# Train Word2Vec model
+model = Word2Vec(sentences=sentences, vector_size=50,
+                 window=5, min_count=1, workers=4,
+                 sg=0, seed=42, epochs=10)
+wv = model.wv
+
+# Build review vectors (mean pooling)
+def sentence_vector(tokens, wv):
+    vecs = [wv[w] for w in tokens if w in wv.key_to_index]
+    return np.mean(vecs, axis=0) if vecs else np.zeros(wv.vector_size)
+
+X = np.vstack([sentence_vector(toks, wv) for toks in sentences])
+y = df['rating'].to_numpy()
+
+# Train regression model
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4)
+reg = LinearRegression().fit(X_train, y_train)
+y_pred = reg.predict(X_test)
+
+# Evaluate and inspect
+print('RMSE:', mean_squared_error(y_test, y_pred, squared=False))
+print('R^2:', r2_score(y_test, y_pred))
+print('sim(amazing,great)=', wv.similarity('amazing', 'great'))
+        \end{verbatim}
+    \end{multicols}
+
+\end{document}

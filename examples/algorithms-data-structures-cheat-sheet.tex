@@ -1,0 +1,186 @@
+\documentclass[10pt,a4paper]{article}
+
+% Set page margins
+\usepackage[margin=0.5cm]{geometry}
+
+% For using small fonts
+\usepackage{microtype}
+\usepackage{amsmath} % For math formulas
+\usepackage{color} % For coloring cells
+\usepackage{array} % For centering in tabular
+\usepackage{tikz, wasysym}
+\usetikzlibrary{automata,positioning}
+% For 3-column layout
+\usepackage{multicol}
+\setlength{\columnsep}{0.2cm}
+
+\usepackage{stmaryrd}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+
+\begin{document}
+    \scriptsize
+    \begin{multicols}{3}
+        \noindent % Prevents indenting the first line of each column
+        \begin{gather*}
+            \textbf{Asymptotic Notation}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Big-O}: $f(n) = O(g(n))$ if there exist constants $c > 0$ and $n_0 > 0$ such that $0 \leq f(n) \leq cg(n)$ for all $n \geq n_0$. Upper bound, worst case growth rate.\\
+                \hline
+                \textbf{Big-$\Omega$}: $f(n) = \Omega(g(n))$ if there exist constants $c > 0$ and $n_0 > 0$ such that $0 \leq cg(n) \leq f(n)$ for all $n \geq n_0$. Lower bound, best case growth rate.\\
+                \hline
+                \textbf{Big-$\Theta$}: $f(n) = \Theta(g(n))$ if there exist constants $c_1 > 0$, $c_2 > 0$, and $n_0 > 0$ such that $0 \leq c_1g(n) \leq f(n) \leq c_2g(n)$ for all $n \geq n_0$. Tight bound, average case growth rate.\\
+                \hline
+                \textbf{Little-o}: $f(n) = o(g(n))$ if for all constants $c > 0$, there exists a constant $n_0 > 0$ such that $0 \leq f(n) < cg(n)$ for all $n \geq n_0$. Strict upper bound.\\
+                \hline
+                \textbf{Little-$\omega$}: $f(n) = \omega(g(n))$ if for all constants $c > 0$, there exists a constant $n_0 > 0$ such that $0 \leq cg(n) < f(n)$ for all $n \geq n_0$. Strict lower bound.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Analysis of Algorithms}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Divide and Conquer}: Break the problem into smaller subproblems, solve the subproblems recursively, and combine the solutions.\\
+                \textbf{Greedy Algorithms}: Make a series of choices that are locally optimal, and hope that the result is globally optimal.\\
+                \textbf{Dynamic Programming}: Break the problem into smaller subproblems, solve the subproblems recursively, and store the solutions to avoid recomputation.\\
+                \textbf{Backtracking}: Enumerate all possible solutions to a problem, and backtrack when a solution is not feasible.\\
+                \textbf{Branch and Bound}: Enumerate all possible solutions to a problem, and prune the search space to avoid exploring unpromising solutions.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Types of Analysis}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Theoretical}: Analyzing the running time of an algorithm as a function of the input size.\\
+                \textbf{Empirical}: Measuring the running time of an algorithm on a specific input.\\
+                \hline
+            \end{tabular}
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Algorithms}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Dijkstra’s Algorithm}: An algorithm for finding the shortest paths from a source vertex to all other vertices in a weighted graph with non-negative edge weights.\\
+                \textbf{Pseudo-code}:\\
+                function Dijkstra($graph$, $source$)\\
+                \hspace{0.2cm}$dist \leftarrow$ array of size $|V|$ with all values set to $\infty$\\
+                \hspace{0.2cm}$dist[source] \leftarrow 0$\\
+                \hspace{0.2cm}$Q \leftarrow$ priority queue with all vertices in $graph$\\
+                \hspace{0.2cm}while $Q$ is not empty do\\
+                \hspace{0.4cm}$u \leftarrow$ vertex in $Q$ with smallest $dist[u]$\\
+                \hspace{0.4cm}remove $u$ from $Q$\\
+                \hspace{0.4cm}for each neighbor $v$ of $u$ do\\
+                \hspace{0.6cm}$alt \leftarrow dist[u] + weight(u, v)$\\
+                \hspace{0.6cm}if $alt < dist[v]$ then\\
+                \hspace{0.8cm}$dist[v] \leftarrow alt$\\
+                \hspace{0.8cm}update $v$ in $Q$\\
+                \hspace{0.6cm}end if\\
+                \hspace{0.4cm}end for\\
+                \hspace{0.2cm}end while\\
+                \hspace{0.2cm}return $dist$\\
+                end function\\
+                \hline
+                \textbf{Kruskal’s Algorithm}: An algorithm for finding the Minimum Spanning Tree (MST) of a connected, undirected, and weighted graph by adding edges in increasing order of weight, ensuring no cycles are formed.\\
+                \textbf{Pseudo-code}:\\
+                function Kruskal($graph$)\\
+                \hspace{0.2cm}$MST \leftarrow \emptyset$\\
+                \hspace{0.2cm}create a disjoint-set for all vertices\\
+                \hspace{0.2cm}$edges \leftarrow$ sorted list of all edges in $graph$ by increasing weight\\
+                \hspace{0.2cm}for each $edge(u, v)$ in $edges$ do\\
+                \hspace{0.4cm}if $find(u) \neq find(v)$ then\\
+                \hspace{0.6cm}$MST \leftarrow MST \cup \{(u, v)\}$\\
+                \hspace{0.6cm}union($u$, $v$)\\
+                \hspace{0.4cm}end if\\
+                \hspace{0.2cm}end for\\
+                \hspace{0.2cm}return $MST$\\
+                end function\\
+                \hline
+                \textbf{Prim’s Algorithm}: An algorithm for finding the Minimum Spanning Tree (MST) of a connected, undirected, and weighted graph by growing the MST one edge at a time from an initial vertex.\\
+                \textbf{Pseudo-code}:\\
+                function Prim($graph$, $start$)\\
+                \hspace{0.2cm}$MST \leftarrow \emptyset$\\
+                \hspace{0.2cm}$visited \leftarrow$ set containing $start$\\
+                \hspace{0.2cm}$edges \leftarrow$ priority queue of all edges from $start$\\
+                \hspace{0.2cm}while $edges$ is not empty do\\
+                \hspace{0.4cm}$edge(u, v) \leftarrow$ edge with smallest weight from $edges$\\
+                \hspace{0.4cm}if $v \notin visited$ then\\
+                \hspace{0.6cm}$visited \leftarrow visited \cup \{v\}$\\
+                \hspace{0.6cm}$MST \leftarrow MST \cup \{(u, v)\}$\\
+                \hspace{0.6cm}add all edges from $v$ to unvisited vertices into $edges$\\
+                \hspace{0.4cm}end if\\
+                \hspace{0.2cm}end while\\
+                \hspace{0.2cm}return $MST$\\
+                end function\\
+                \hline
+                \textbf{Heap Sort}: A comparison-based sorting algorithm that uses a binary heap data structure to sort elements.\\
+                \textbf{Pseudo-code}:\\
+                function HeapSort($array$)\\
+                \hspace{0.2cm}buildMaxHeap($array$)\\
+                \hspace{0.2cm}for $i \leftarrow$ LENGTH($array$) down to $2$ do\\
+                \hspace{0.4cm}swap $array[1]$ with $array[i]$\\
+                \hspace{0.4cm}heapSize $\leftarrow i - 1$\\
+                \hspace{0.4cm}maxHeapify($array$, $1$, $heapSize$)\\
+                \hspace{0.2cm}end for\\
+                \hspace{0.2cm}return $array$\\
+                end function\\\\
+                function buildMaxHeap($array$)\\
+                \hspace{0.2cm}for $i \leftarrow$ FLOOR(LENGTH($array$)/2) down to $1$ do\\
+                \hspace{0.4cm}maxHeapify($array$, $i$, LENGTH($array$))\\
+                \hspace{0.2cm}end for\\
+                end function\\\\
+                function maxHeapify($array$, $i$, $heapSize$)\\
+                \hspace{0.2cm}$left \leftarrow 2 \cdot i$\\
+                \hspace{0.2cm}$right \leftarrow 2 \cdot i + 1$\\
+                \hspace{0.2cm}$largest \leftarrow i$\\
+                \hspace{0.2cm}if $left \leq heapSize$ and $array[left] > array[largest]$ then\\
+                \hspace{0.4cm}$largest \leftarrow left$\\
+                \hspace{0.2cm}end if\\
+                \hspace{0.2cm}if $right \leq heapSize$ and $array[right] > array[largest]$ then\\
+                \hspace{0.4cm}$largest \leftarrow right$\\
+                \hspace{0.2cm}end if\\
+                \hspace{0.2cm}if $largest \neq i$ then\\
+                \hspace{0.4cm}swap $array[i]$ with $array[largest]$\\
+                \hspace{0.4cm}maxHeapify($array$, $largest$, $heapSize$)\\
+                \hspace{0.2cm}end if\\
+                end function\\\hline
+            \end{tabular}
+        \end{gather*}
+        \begin{gather*}
+            \text{Walks, Paths, Graphs}\\
+            \begin{tabular}{|m{1.5cm}|m{4cm}|}
+                \hline
+                Walk & A sequence of vertices and edges\\\hline
+                Path & A walk with no repeated vertices\\\hline
+                Trail & A walk with no repeated edges\\\hline
+                Circuit & A closed trail\\\hline
+                Cycle & A closed path where the first vertex the same as last\\\hline
+                Euler Path & A trail that contains every edge exactly once\\\hline
+                Euler Circuit & A circuit that contains every edge exactly once\\\hline
+                Hamilton Path & A path that contains every vertex exactly once\\\hline
+                Hamilton Circuit & A circuit that contains every vertex exactly once\\\hline
+                Connected Graph & A graph where there is a path between every pair of vertices\\\hline
+                Complete Graph & A graph where every pair of vertices is connected by an edge.
+                Every vertex has degree of $n-1$. Edges = $\frac{n(n-1)}{2}$\\\hline
+                Simple Graph & A graph with no loops or multiple edges\\\hline
+                Regular Graph & A graph where every vertex has the same degree. Edges = $\frac{r*n}{2}$, $r*n$ should be even\\\hline
+                Isomorphic Graphs & Two graphs are isomorphic if there is a one-to-one correspondence between their vertices such that the number of edges between any two vertices in one graph is the same as the number of edges between the corresponding vertices in the other graph.\\\hline
+                Bipartite Graph & A graph where the vertices can be divided into two disjoint sets $V_1$ and $V_2$ such that every edge connects a vertex in $V_1$ to a vertex in $V_2$\\\hline
+            \end{tabular}\\
+            \text{Trees}\\
+            \begin{tabular}{|m{1.5cm}|m{4cm}|}
+                \hline
+                Spanning tree & A subgraph of a connected graph is a tree containing all the vertices of the origin graph. $n$ vertices, $n-1$ edges.
+                \\\hline
+                Rooted Trees & A tree with a designated root. Every vertex has a parent except the root.\\\hline
+                Binary Trees & A rooted tree where every vertex has at most 2 children.
+                $2^{h-1} < N + 1$, $N+1 \leq 2^h$, $h = \lceil \log_2(N + 1) \rceil$.
+                Building parent $v_p = \lceil \frac{v_1+v_n}{2}\rceil$, a left part has vertices $v_1-v_p$,
+                a right part has vertices $v_p-v_n$ \\\hline
+                Regular m-ary Tree & $m^h$ vertices on the level $h$.\\
+                \hline
+            \end{tabular}
+        \end{gather*}
+    \end{multicols}
+\end{document}

@@ -1,0 +1,345 @@
+\documentclass[10pt,a4paper]{article}
+
+% Set page margins
+\usepackage[margin=0.5cm]{geometry}
+
+% For using small fonts
+\usepackage{microtype}
+\usepackage{amsmath} % For math formulas
+\usepackage{color} % For coloring cells
+\usepackage{array} % For centering in tabular
+\usepackage{tikz, wasysym}
+\usetikzlibrary{automata,positioning}
+% For 3-column layout
+\usepackage{multicol}
+\setlength{\columnsep}{0.2cm}
+
+\usepackage{stmaryrd}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+
+\begin{document}
+    \scriptsize
+    \begin{multicols}{3}
+        \noindent % Prevents indenting the first line of each column
+        \begin{gather*}
+            \textbf{Types of malicious software and definitions}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Malware}: Software that is intended to damage or disable computers and computer systems.\\
+                \textbf{Virus}: A program that can replicate itself and spread from one computer to another. (Melissa, ILOVEYOU).\\
+                \textbf{Worm}: A self-replicating program that spreads through networks. (Conficker, Stuxnet).\\
+                \textbf{Trojan}: A program that appears to be legitimate but is actually malicious (ZeuS, SpyEye).\\
+                \textbf{Spyware}: Software that collects information about a user without their knowledge. (CoolWebSearch, FinFisher, DarkHotel).\\
+                \textbf{Adware}: Software that automatically displays or downloads advertising material. (Superfish, Fireball).\\
+                \textbf{Ransomware}: Software that encrypts a user's data and demands payment for its release. (WannaCry, Petya).\\
+                \textbf{Rootkit}: Software that enables unauthorized access to a computer system. (Stuxnet, Sony BMG).\\
+                \textbf{Botnet}: A network of private computers infected with malicious software and controlled as a group without the owners' knowledge. (Mirai, Zeus).\\
+                \textbf{Keylogger}: Software that records keystrokes. (Zeus, DarkHotel).\\
+                \textbf{Backdoor}: A method of bypassing normal authentication in a computer system. (NetBus, Sub7).\\
+                \textbf{Logic bomb}: A piece of code intentionally inserted into a software system that will set off a malicious function when specified conditions are met. (Stuxnet, Chernobyl).\\
+                \textbf{Denial of service attack}: An attempt to make a machine or network resource unavailable to its intended users. (Mirai, Stacheldraht).\\
+                \textbf{Phishing}: The fraudulent attempt to obtain sensitive information such as usernames, passwords, and credit card details by disguising oneself as a trustworthy entity in an electronic communication. (Spear phishing, Whaling).\\
+                \textbf{Social engineering}: The psychological manipulation of people into performing actions or divulging confidential information. (Vishing, Smishing).\\
+                \textbf{Zero-day exploit}: An attack that targets a vulnerability on the same day that the vulnerability becomes generally known. (Stuxnet, WannaCry).\\
+                \hline
+            \end{tabular}\\
+            \textbf{Malware analysis and techniques}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Static analysis}: Analyzing malware without executing it.\\
+                \textbf{Dynamic analysis}: Analyzing malware by executing it in a controlled environment.\\
+                \textbf{Sandboxing}: Running an application in a controlled environment to analyze its behavior.\\
+                \textbf{Honeypot}: A computer system that is set up to act as a decoy to lure cyber attackers.\\
+                \textbf{Honeynet}: A network of honeypots.\\
+                \textbf{Signature-based detection}: Detecting malware by looking for known patterns.\\
+                \textbf{Heuristic-based detection}: Detecting malware by looking for known patterns.\\
+                \textbf{Behavior-based detection}: Detecting malware by looking for known patterns.\\
+                \textbf{Spear phishing}: Phishing that targets a specific individual or organization.\\
+                \textbf{Whaling}: Phishing that targets high-profile individuals.\\
+                \textbf{Vishing}: Phishing that uses voice communication.\\
+                \textbf{Smishing}: Phishing that uses SMS.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Attacks}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{DoS}: Denial of service attack.\\
+                \textbf{DDoS}: Distributed denial of service attack.\\
+                \textbf{Dictionary attack}: A technique for defeating a cipher or authentication mechanism by trying to determine its decryption key or passphrase by trying hundreds or sometimes millions of likely possibilities.\\
+                \textbf{Brute force attack}: A technique for defeating a cipher or authentication mechanism by trying to determine its decryption key or passphrase by trying all possibilities.\\
+                \textbf{FMS Attack (Fluhrer, Mantin, and Shamir)}: A method of breaking the WEP encryption standard.\\
+                \textbf{Birthday attack}: A method of breaking the MD5 hash function.\\
+                \textbf{Rainbow table attack}: A method of breaking password hashes.\\
+                \textbf{Replay attack}: A method of breaking authentication by replaying a captured session.\\
+                \textbf{PRGA Attack (Pseudo-Random Generation Algorithm)}: A method of breaking the WEP encryption standard.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Firewalls}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Firewall}: A network security system that monitors and controls incoming and outgoing network traffic.\\
+                \textbf{ACL}: Access control list. A list of rules that control traffic.\\
+                \textbf{Packet filtering}: Examines packets and forwards or discards them based on rules.\\
+                \textbf{Stateful inspection}: Keeps track of the state of active connections.\\
+                \textbf{Stateless inspection}: Does not keep track of the state of active connections.\\
+                \textbf{Proxy}: Acts as an intermediary between two systems.\\
+                \textbf{Application-layer}: Filters traffic at the application layer.\\
+                \textbf{NGFW}: Next-generation firewall. Combines traditional firewall with other network device filtering functions.\\
+                \textbf{UTM}: Unified threat management. Combines multiple security features.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Intrusion Detection Systems (IDS)}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{IDS}: Intrusion detection system.\\
+                \textbf{HIDS}: Host-based intrusion detection system. (Tripwire, OSSEC).\\
+                \textbf{NIDS}: Network-based intrusion detection system. (Snort, Suricata).\\
+                \textbf{PIDS}: Protocol-based intrusion detection system. (ModSecurity).\\
+                \textbf{Hybrid Intrusion Detection Systems}: Combines multiple IDS types. (Prelude).\\
+                \textbf{Anomaly-based}: Detects attacks by looking for deviations from normal behavior. (OSSEC).\\
+                \textbf{Heuristic-based}: Detects attacks by looking for known patterns. (Snort).\\
+                \textbf{Passive}: Monitors network traffic. (Snort).\\
+                \textbf{Active}: Responds to attacks. (Suricata).\\
+                \hline
+            \end{tabular}\\
+            \textbf{Wireless Network Protocols}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{WEP}: Wired equivalent privacy.\\
+                \textbf{WPA}: Wi-Fi Protected Access.\\
+                \textbf{WPA2}: Wi-Fi Protected Access II.\\
+                \textbf{AES}: Advanced Encryption Standard.\\
+                \textbf{RSA}: Rivest-Shamir-Adleman.\\
+                \textbf{SHA}: Secure Hash Algorithm.\\
+                \textbf{MD5}: Message Digest Algorithm 5.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Encryption File Systems}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{EFS}: Encrypting File System.\\
+                \textbf{BitLocker}: Full disk encryption. AES. Windows\\
+                \textbf{VeraCrypt}: Full disk encryption. Cross-platform.\\
+                \textbf{LUKS}: Linux Unified Key Setup. (dm-crypt).\\
+                \textbf{FileVault}: Full disk encryption. Uses XTS-AES-128 encryption with a 256-bit key. Mac OS X.\\
+                \textbf{TrueCrypt}: Full disk encryption.\\
+                \hline
+            \end{tabular}\\
+            \textbf{The objectives of network security}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Confidentiality}: Ensuring that information is only accessible to those who are authorized to access it.\\
+                \textbf{Integrity}: Ensuring that information is accurate and complete.\\
+                \textbf{Availability}: Ensuring that information is accessible when needed.\\
+                \textbf{Authentication}: Ensuring that users are who they claim to be.\\
+                \textbf{Authorization}: Ensuring that users have the necessary permissions to access information.\\
+                \textbf{Non-repudiation}: Ensuring that a user cannot deny having performed an action.\\
+                \hline
+            \end{tabular}\\
+            \textbf{File system}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Windows}: NTFS, FAT32, exFAT.\\
+                \textbf{macOS}: HFS+, APFS.\\
+                \textbf{Linux}: EXT2, EXT3, EXT4 etc.\\
+                \textbf{FAT32}: File Allocation Table 32.\\
+                \textbf{exFAT}: Extended File Allocation Table.\\
+                \textbf{NTFS}: New Technology File System.\\
+                \textbf{EXT2}: Second Extended File System.\\
+                \textbf{EXT3}: Third Extended File System.\\
+                \textbf{EXT4}: Fourth Extended File System.\\
+                \textbf{HFS+}: Hierarchical File System Plus.\\
+                \textbf{APFS}: Apple File System.\\
+                \textbf{ZFS}: Zettabyte File System.\\
+                \textbf{UFS}: Unix File System.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Encryption types}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Symmetric}: Uses the same key for encryption and decryption.\\
+                \textbf{Asymmetric}: Uses different keys for encryption and decryption.\\
+                \textbf{Hashing}: Uses a hash function to map data of any size to a fixed-size string of bytes.\\
+                \textbf{Digital signature}: A mathematical scheme for verifying the authenticity of digital messages or documents.\\
+                \textbf{Digital certificate}: An electronic document used to prove the ownership of a public key.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Blockchain}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Blockchain}: A decentralized, distributed ledger that records the origin of a digital asset.\\
+                \textbf{Bitcoin}: A digital currency that uses blockchain technology.\\
+                \textbf{Ethereum}: A decentralized platform that runs smart contracts. EVM (Ethereum Virtual Machine) is the runtime environment for smart contracts.\\
+                \textbf{Hyperledger}: an \textbf{open-source, enterprise-focused blockchain project} hosted by \textbf{The Linux Foundation}. It is a \textbf{permissioned blockchain framework}, meaning access and participation are restricted to authorized parties. (finance, supply chain, healthcare, and government sectors)\\
+                \textbf{Corda}: an \textbf{open-source, permissioned blockchain platform} developed by \textbf{R3}, designed specifically for \textbf{business and financial institutions}. Unlike traditional blockchains, \textbf{Corda does not broadcast all transactions to the entire network}, ensuring \textbf{privacy and efficiency}. (banking, insurance, trade finance, and healthcare)\\
+                \textbf{Quorum}: an \textbf{open-source blockchain platform} developed by \textbf{J.P. Morgan}, designed for \textbf{enterprise use}. It is based on \textbf{Ethereum} but includes modifications for \textbf{permissioned networks}, making it suitable for \textbf{financial applications and confidential transactions}. (finance, supply chain, and enterprise solutions)\\
+                \textbf{IFPS}: InterPlanetary File System. A protocol and network designed to create a content-addressable, peer-to-peer method of storing and sharing hypermedia in a distributed file system.\\
+                \textbf{Proof of Work}: A consensus algorithm that requires miners to solve a complex mathematical problem.\\
+                \textbf{Proof of Stake}: A consensus algorithm that requires miners to prove ownership of a certain amount of cryptocurrency.\\
+                \textbf{Hash-based Proof of Work}: A consensus algorithm that requires miners to find a hash value that meets certain criteria.\\
+                \textbf{Public Blockchain}: A blockchain that is open to anyone. (Bitcoin, Ethereum).\\
+                \textbf{Private Blockchain}: A blockchain that is restricted to a specific group. (Hyperledger).\\
+                \textbf{Permissioned Blockchain}: A blockchain that requires permission to access. (Hyperledger).\\
+                \textbf{Consensus Algorithm}: A method used to achieve agreement on a single data value among distributed processes. (Proof of Work, Proof of Stake).\\
+                \textbf{Smart contract}: A self-executing contract with the terms of the agreement between buyer and seller being directly written into lines of code.\\
+                \textbf{Double Spending}: The act of spending the same digital currency twice. The main challenge addressed by Bitcoin.\\
+                \textbf{Proposed Solution}: A decentralized network of nodes that validate transactions. Uses a peer-to-peer network to timestamp transactions, creating a chain of blocks known as the blockchain.\\
+                \hline
+            \end{tabular}\\
+            \textbf{The White Paper}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Decentralized System}: Bitcoin operates on a peer-to-peer network without a central authority, leveraging a distributed ledger technology known as blockchain.\\
+                \textbf{Blockchain}: The blockchain is an immutable public ledger that records all Bitcoin transactions, ensuring transparency and security.\\
+                \textbf{Proof of Work (PoW)}: This consensus mechanism is used to validate transactions and secure the network, requiring computational effort to solve cryptographic puzzles.\\
+                \textbf{Cryptographic Security}: Transactions are secured using cryptographic algorithms, ensuring that only legitimate owners can transfer their funds.\\
+                \textbf{Double Spending Prevention}: The White Paper addresses the issue of double spending by implementing a verification process whereby each transaction is documented in the blockchain.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+    \end{multicols}
+    \begin{multicols}{3}
+        \noindent % Prevents indenting the first line of each column
+        \begin{gather*}
+            \textbf{Security Models}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Bell-LaPadula Model}: A security model that enforces confidentiality.\\
+                \textbf{Biba Model}: A security model that enforces integrity.\\
+                \textbf{Clark-Wilson Model}: A security model that enforces integrity.\\
+                \textbf{Brewer-Nash Model}: A security model that enforces availability.\\
+                \textbf{Graham-Denning Model}: A security model that enforces access control.\\
+                \textbf{Lattice Model}: A security model that enforces access control.\\
+                \textbf{Non-Interference Model}: A security model that enforces confidentiality.\\
+                \textbf{Take-Grant Model}: A security model that enforces access control.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Security Policies}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Mandatory Access Control}: A security policy that restricts access based on the sensitivity of the information.\\
+                \textbf{Discretionary Access Control}: A security policy that restricts access based on the user's identity.\\
+                \textbf{Role-Based Access Control}: A security policy that restricts access based on the user's role.\\
+                \textbf{Rule-Based Access Control}: A security policy that restricts access based on predefined rules.\\
+                \textbf{Attribute-Based Access Control}: A security policy that restricts access based on the user's attributes.\\
+                \textbf{Time-Based Access Control}: A security policy that restricts access based on the time of day.\\
+                \textbf{Location-Based Access Control}: A security policy that restricts access based on the user's location.\\
+                \textbf{Content-Based Access Control}: A security policy that restricts access based on the content of the information.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Chinese Wall Security Policy}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Chinese Wall Security Policy}: A security policy that prevents conflicts of interest by restricting access to information based on previous access.\\
+                \textbf{Conflict of Interest}: A situation in which an individual or organization is involved in multiple interests, one of which could corrupt the motivation.\\
+                \textbf{Access Control}: The process of restricting access to information based on the user's previous access.\\
+                \textbf{Levels of Abstraction}: The Chinese Wall policy operates on three levels of abstraction:\\
+                \textbf{Objects (Lowest Level)}: Elementary units like files. Each file contains information pertaining to one company.\\
+                \textbf{Company Groups (Middle Level)}: All objects (files) concerning a particular company.\\
+                \textbf{Conflict Classes (Highest Level)}: Groups of objects for competing companies are clustered together. Each object is assigned to a unique company group and contained within a unique conflict class.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Clark-Wilson Security Policy}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Clark-Wilson Security Policy}: A security policy that enforces integrity by requiring that all transactions be authorized and logged.\\
+                \textbf{Integrity Focus}: In commercial applications, integrity often matches or exceeds confidentiality in importance.\\
+                \textbf{Role-Based Policy}: Ensures correct procedures are followed, maintaining data consistency and reliability.\\
+                \textbf{Sequential Operation}: The order of operations is critical to prevent inconsistencies and errors in the workflow.\\
+                \textbf{Transactions}: Operations that change the state of the system.\\
+                \textbf{Well-Formed Transactions}: Transactions that adhere to the security policy.\\
+                \textbf{Constrained Data Items}: Data items that can only be accessed through authorized transactions.\\
+                \textbf{Unconstrained Data Items}: Data items that can be accessed without authorization.\\
+                \textbf{Separation of Duties}: Dividing tasks among multiple users to prevent fraud.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Military Security Policy}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Military Security Policy}: Focus: Confidentiality\\
+                \textbf{Need-to-Know Rule}: Sensitive information is restricted to those individuals who require it to perform their job duties.\\
+                \textbf{Information Sensitivity Levels}: Top Secret, Secret, Confidential, Restricted, Unclassified.\\
+                \textbf{Hierarchy}: Indicates increasing sensitivity.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Bell-LaPadula Security Policy}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Bell-LaPadula Security Policy}: The Bell-LaPadula model is a mandatory access control (MAC) security model designed to enforce confidentiality in government and military systems. It ensures that classified information is not leaked to unauthorized users.\\
+                \textbf{Simple Security Property}: A subject cannot read data at a higher security level.\\
+                \textbf{Integrity * (Star) Property}: A subject cannot write data to a lower security level.\\
+                \textbf{Strong Star Property}: A subject can only read and write at the same level.\\
+                \textbf{Use Cases}: Government and military security systems, classified data protection, multi-level security enforcement.\\
+                \textbf{Focus}: Confidentiality (not integrity or availability).\\
+                \textbf{Limitation}: Does not protect against data integrity violations (e.g., unauthorized modification), which is addressed by models like Biba.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Biba Security Policy}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Biba Security Policy}: The Biba model focuses on preserving the integrity of data, offering a counterpoint to the Bell La-Padula model, which primarily addresses data secrecy. It introduces a framework to prevent the unauthorized modification of data by defining integrity levels analogous to Bell La-Padula's sensitivity levels.\\
+                \textbf{Simple Integrity Property}: A subject may have write access to an object only if the integrity level of the subject dominates the integrity level of the object.\\
+                \textbf{Integrity * (Star) Property}: If a subject has read access to an object with integrity level (I\_o), then the subject can only write to another object if the integrity level of the object dominates the integrity level of the subject.\\
+                \textbf{Focus}: Integrity (not confidentiality or availability).\\
+                \textbf{Use Cases}: Systems where data integrity is paramount, such as financial systems, healthcare systems, and critical infrastructure.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Graham-Denning Security Model}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Graham-Denning Security Model}: The Graham-Denning model is a formal model for specifying and enforcing access control policies. It defines a set of rules for creating, deleting, and transferring access rights.\\
+                \textbf{Entities}: Subjects, objects, access rights, access control matrix.\\
+                \textbf{Operations}: Create, delete, read, write, grant, transfer.\\
+                \textbf{Rules}:\\
+                \textbf{1. Secure System Initialization}: The system must be initialized with a set of valid subjects, objects, and access rights.\\
+                \textbf{2. Access Right Verification}: Access rights must be verified before granting access to an object.\\
+                \textbf{3. Access Right Delegation}: Access rights can only be transferred from one subject to another by the owner of the access right.\\
+                \textbf{4. Access Right Revocation}: Access rights can only be revoked by the owner of the access right.\\
+                \textbf{5. Access Right Protection}: Access rights must be protected from unauthorized modification.\\
+                \textbf{Focus}: Access control.\\
+                \textbf{Use Cases}: Formal specification of access control policies, secure system design, access control enforcement.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Cross-Site Scripting (XSS)}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Cross-site scripting (XSS)} is a type of security vulnerability typically found in web applications. It allows an attacker to inject malicious scripts into the content of a website, which can be executed in the user's web browser.\\
+                \textbf{Description}:\\
+                \textbf{XSS Attack Vector}: The attacker manipulates a vulnerable website by injecting malicious scripts. The script is then executed in
+                the context of a user's session, allowing the attacker to access any cookies, session tokens, or other sensitive information retained by the browser.\\
+                \textbf{Impact}: Successful XSS attacks can lead to credential theft, data leakage, and redirection to malicious websites.\\
+                \textbf{Prevention Strategies}:\\
+                \textbf{1. Input Validation}: Ensure all user inputs are validated and sanitized before being executed or processed. This includes stripping or encoding potentially harmful characters.\\
+                \textbf{2. Content Security Policy (CSP)}: Implement CSP headers that reduce the risk of XSS by restricting the sources from which scripts can be executed
+                \textbf{3. HttpOnly Cookies}: Set cookies with the HttpOnly flag to prevent access to session cookies via JavaScript.\\
+                \textbf{4. Periodic Security Audits}: Regularly perform security assessments and vulnerability scans on the application to detect and fix any new vulnerabilities.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Ciphers}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Caesar}: A substitution cipher in which each letter in the plaintext is shifted a certain number of places down the alphabet.\\
+                \textbf{Vigenère}: A method of encrypting alphabetic text by using a simple form of polyalphabetic substitution.\\
+                \textbf{DES}: Data Encryption Standard. A symmetric-key algorithm for the encryption of electronic data.\\
+                \textbf{AES}: Advanced Encryption Standard. A symmetric-key algorithm for the encryption of electronic data.\\
+                \textbf{RSA}: Rivest-Shamir-Adleman. An asymmetric algorithm for public-key cryptography.\\
+                \textbf{symmetric-key block cipher}: Blowfish, Twofish, Serpent.\\
+                \textbf{symmetric stream cipher}: RC4.\\
+                \textbf{symmetric block cipher}: RC5, RC6.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+    \end{multicols}
+\end{document}

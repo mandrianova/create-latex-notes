@@ -1,0 +1,190 @@
+\documentclass[10pt,a4paper]{article}
+
+% Set page margins to maximize space
+\usepackage[margin=0.5cm]{geometry}
+
+% Typography and encoding
+\usepackage{microtype} % Improved typography
+\usepackage[utf8]{inputenc} % UTF-8 encoding support
+\usepackage[T1]{fontenc} % Better font encoding
+
+% Math packages
+\usepackage{amsmath} % Mathematical formulas
+\usepackage{amsfonts} % Math fonts
+\usepackage{amssymb} % Math symbols
+\usepackage{stmaryrd} % Additional math symbols
+
+% Tables and layout
+\usepackage{array} % Enhanced tables
+\usepackage{tabularx} % Flexible tables
+\usepackage{booktabs} % Professional table rules
+
+% Multi-column layout
+\usepackage{multicol}
+\setlength{\columnsep}{0.2cm}
+\setlength{\columnseprule}{0pt} % No line between columns
+
+% Prevent orphan headers
+\usepackage{needspace}
+
+% Graphics and diagrams
+\usepackage{tikz}
+\usetikzlibrary{automata,positioning,arrows,shapes}
+\usepackage{graphicx}
+
+% Lists
+\usepackage{enumitem}
+
+
+% Colors for emphasis
+\usepackage[dvipsnames]{xcolor}
+\definecolor{keywordcolor}{RGB}{0,0,128}
+\definecolor{formulacolor}{RGB}{128,0,0}
+
+% Symbols
+\usepackage{wasysym}
+
+% Custom commands for consistent formatting
+\newcommand{\keyword}[1]{\textbf{\textcolor{keywordcolor}{#1}}}
+\newcommand{\concept}[1]{\textbf{#1}}
+\newcommand{\formula}[1]{\textcolor{formulacolor}{$#1$}}
+
+% Custom command for topic sections (prevents orphan headers)
+% Usage: \topic{Title}{content}
+\newcommand{\topic}[2]{%
+    \needspace{4\baselineskip}% Ensure at least 4 lines available
+    \begin{samepage}% Keep title and table together
+    \noindent\begin{gather*}
+        \textbf{#1}\\
+    \begin{tabular}{|p{6cm}|}
+            \hline
+            #2\\
+            \hline
+        \end{tabular}
+    \end{gather*}\par\vspace{-4pt}%
+    \end{samepage}
+    \vspace{-4pt}
+}
+
+% Reduce spacing to maximum
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{0pt}
+\setlength{\belowdisplayskip}{0pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{0pt}
+
+% Remove page numbers to save space
+\pagestyle{empty}
+
+\begin{document}
+    \scriptsize % Use small font for maximum content density
+    % Three-column layout begins immediately
+    \begin{multicols}{3}
+        \raggedright
+        \setlength{\multicolsep}{0pt}
+        % ========== COLUMN CONTENT STARTS HERE ==========
+
+        \topic{Introduction}{%
+            \concept{Key Concept}: Brief definition or explanation in 1-2 lines maximum.\\
+            \concept{Formula}: \formula{E = mc^2} with inline math mode.\\
+            \concept{Algorithm}: Time complexity $O(n \log n)$, space $O(n)$.\\
+            \concept{Code snippet}: \texttt{function\_name(params)} for inline code.\\
+            \concept{Important Note}: Use bold for emphasis on critical information.%
+        }
+
+        \topic{Core Concepts}{%
+            \concept{Term 1}: Definition with math $\alpha + \beta = \gamma$.\\
+            \concept{Term 2}: Another definition with examples.\\
+            \concept{Term 3}: Key properties: (1) property one, (2) property two.\\
+            \hline
+            \concept{Term 4}: Additional details or formulas.\\
+            \concept{Term 5}: Further explanation or examples.\\
+            \concept{Term 6}: Summary of key points.
+        %
+        }
+
+        \topic{Advanced Topics}{%
+            \concept{Theorem}: Statement with formula:
+            $$\int_{a}^{b} f(x)dx = F(b) - F(a)$$\\[-8pt]
+            \concept{Proof technique}: Brief outline of approach.\\
+            \concept{Applications}: List 2-3 key use cases.%
+        }
+
+        % Example of a compact list within a table
+        \topic{Algorithms}{%
+            \concept{QuickSort}: $O(n \log n)$ avg, $O(n^2)$ worst. Unstable, in-place.\\
+            \concept{MergeSort}: $O(n \log n)$ always. Stable, needs $O(n)$ space.\\
+            \concept{HeapSort}: $O(n \log n)$ always. Unstable, in-place.%
+        }
+
+        \topic{Data Structures}{%
+            \concept{Concept 1}: Details here.\\
+            \concept{Concept 2}: Details here.\\
+            \concept{Concept 3}: Details here.\\
+            \concept{Concept 4}: Details here.\\
+            \concept{Concept 5}: Details here.%
+        }
+
+        \topic{Additional Topics}{%
+            \concept{Topic A}: Explanation with formula $x = y + z$.\\
+            \concept{Topic B}: Explanation.\\
+            \concept{Topic C}: Explanation.\\
+            \concept{Topic D}: Explanation.%
+        }
+
+        % Example using \topic command (prevents orphan headers)
+        \topic{Using Topic Command}{%
+            \concept{Benefit}: Keeps title and table together, no orphan headers.\\
+            \concept{Usage}: \texttt{\textbackslash topic\{Title\}\{content\}}\\
+            \concept{Content}: Everything between \texttt{\{...\}} stays in one block.%
+        }
+
+        % Alternative: Manual method with gather* (also prevents orphans)
+        \needspace{4\baselineskip}
+        \begin{samepage}
+        \begin{gather*}
+            \textbf{Manual Method}\\[1pt]% Better spacing between title and table
+            \begin{tabular}{|p{6cm}|}
+                \hline
+                \concept{gather*}: Groups title and table together.\\
+                \concept{Advantage}: More flexible, can customize spacing.\\
+                \concept{Use when}: Need special formatting or multiple tables.\\
+                \hline
+            \end{tabular}
+        \end{gather*}
+        \end{samepage}
+        \vspace{2pt}
+
+    \end{multicols}
+
+    % ========== NEW PAGE (if more content needed) ==========
+    \newpage
+
+    \begin{multicols}{3}
+        \raggedright
+        \setlength{\multicolsep}{0pt}
+
+        \topic{Extended Content}{%
+            \concept{Advanced Topic}: Description.\\
+            \concept{Key Formula}: $\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$\\
+            \concept{Example}: Practical application.%
+        }
+
+        \topic{Practice Problems}{%
+            \concept{Problem Type 1}: Solution approach.\\
+            \concept{Problem Type 2}: Solution approach.\\
+            \concept{Common Pitfalls}: What to avoid.%
+        }
+
+        \topic{Quick Reference: Formulas}{%
+            $\sin^2(x) + \cos^2(x) = 1$\\
+            $e^{i\pi} + 1 = 0$ (Euler's identity)\\
+            $\log(ab) = \log(a) + \log(b)$%
+        }
+
+        % Continue with more content sections
+
+    \end{multicols}
+
+\end{document}

@@ -1,0 +1,497 @@
+\documentclass[10pt,a4paper]{article}
+
+% Set page margins
+\usepackage[margin=0.5cm]{geometry}
+
+% For using small fonts
+\usepackage{microtype}
+\usepackage{amsmath} % For math formulas
+\usepackage{color} % For coloring cells
+\usepackage{array} % For centering in tabular
+\usepackage{tikz, wasysym}
+\usetikzlibrary{automata,positioning}
+% For 3-column layout
+\usepackage{multicol}
+\setlength{\columnsep}{0.2cm}
+
+\usepackage{stmaryrd}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+
+\begin{document}
+    \scriptsize
+    \begin{multicols}{3}
+        \noindent % Prevents indenting the first line of each column
+        \begin{gather*}
+            \textbf{Communication Styles Framework}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Firm but Fair}: Clear deliverables, consistent rules. Use for deadlines and standards enforcement.\\
+                \textbf{Assertive}: I-statements, specific impact. Use for negotiation and pushback.\\
+                \textbf{Empathetic}: Reflect feelings, validate experience. Use for sensitive feedback and team stress.\\
+                \textbf{Collaborative}: Invite input, facilitate consensus. Use for architecture choices and planning.\\
+                \textbf{Direct \& Decisive}: Clear decisions, assign owners. Use for incidents and time pressure.\\
+                \textbf{Persuasive}: Evidence, align with goals. Use for pitching projects and securing resources.\\
+                \textbf{Supportive}: Recognize achievements, offer resources. Use for mentoring and performance growth.\\
+                \textbf{Adaptable}: Assess audience, monitor response. Use for diverse stakeholders and changing context.\\
+                \textbf{Diplomatic}: Neutral language, find common ground. Use for cross-team conflicts and negotiations.\\
+                \hline
+            \end{tabular}\\
+            \textbf{STARR Framework (Assertive Communication)}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Situation}: Brief context setting the scene.\\
+                \textbf{Task}: Your responsibility or goal.\\
+                \textbf{Actions}: 4-5 specific action verbs describing what you did.\\
+                \textbf{Results}: Measurable outcomes with metrics.\\
+                \textbf{Reflection}: Learning and what you'd do differently.\\
+                \textbf{Example}: "Final-year project needed scalable API (S). Design v1 in 6 weeks (T). Prototyped Flask, containerized Docker (A). 99.9\% uptime, p95 latency cut 480ms $\rightarrow$ 150ms (R). Earlier load-testing reduces rework (R)."\\
+                \hline
+            \end{tabular}\\
+            \textbf{Presentation Skills}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Voice Control}: 140-170 wpm, pause instead of fillers, vary pitch for emphasis.\\
+                \textbf{Body Language}: Chest/waist height gestures, stop before key points, neutral posture.\\
+                \textbf{Eye Contact}: 2-3 second connections, scan in triangles, distribute across room.\\
+                \textbf{PSBPA (Elevator Pitch)}: Problem (10-15 words) $\rightarrow$ Solution (15-20 words) $\rightarrow$ Benefit (10-15 words) $\rightarrow$ Proof (10-15 words) $\rightarrow$ Ask (5-10 words).\\
+                \textbf{Q\&A Frameworks}: PREP (Point-Reason-Example-Point), A-B-C (Acknowledge-Bridge-Communicate), CAR (Challenge-Action-Result).\\
+                \hline
+            \end{tabular}\\
+            \textbf{UK Legal Framework}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{UK GDPR + DPA 2018}: 7 principles - lawfulness, purpose limitation, minimisation, accuracy, storage limitation, security, accountability. Regulator: ICO.\\
+                \textbf{Computer Misuse Act 1990}: s1 (unauthorised access), s2 (intent to commit offences), s3 (impairment), s3ZA (serious damage), s3A (making tools).\\
+                \textbf{CDPA 1988}: Copyright automatic for software (literary work). Fair dealing exceptions for research/study.\\
+                \textbf{Patents Act 1977}: "Programs for computers as such" excluded, but patentable if technical contribution beyond software.\\
+                \textbf{Online Safety Act 2023}: Platform duties of care, Ofcom regulator, tension with E2E encryption.\\
+                \textbf{Investigatory Powers Act 2016}: Interception, data retention, equipment interference under warrants.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Sustainability Metrics}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{PUE}: Power Usage Effectiveness = Total Facility Energy / IT Equipment Energy. Ideal: 1.0; Modern DC: 1.1-1.3; Legacy: >1.8.\\
+                \textbf{CUE}: Carbon Usage Effectiveness = Total CO$_2$e Emissions / IT Equipment Energy. Depends on grid carbon intensity.\\
+                \textbf{WUE}: Water Usage Effectiveness = Water Consumption (L) / IT Equipment Energy (kWh). Cooling efficiency indicator.\\
+                \textbf{Carbon Footprint}: Energy (kWh) $\times$ Grid EF (kg CO$_2$e/kWh). Basic emissions calculation.\\
+                \textbf{Key Stats}: ICT ~4\% global electricity use (growing to ~14\% by 2040); Data centers ~1\% electricity, ~3\% CO$_2$e; 53.6 Mt/year e-waste, only ~17\% recycled; Smartphone manufacturing ~85 kg CO$_2$e (10$\times$ device mass).\\
+                \hline
+            \end{tabular}\\
+            \textbf{Sustainable Computing Strategies}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Green Data Centers}: Renewable energy (PPA contracts), efficient cooling (free-air, liquid), AI-optimized HVAC, site selection (low carbon grids).\\
+                \textbf{Efficient Hardware}: Right-sizing, ARM/ASIC/TPUs, DVFS, sleep states, energy-proportional servers.\\
+                \textbf{Software Optimization}: Better algorithmic complexity, vectorization, caching, ML efficiency (pruning, quantization, early stopping).\\
+                \textbf{Carbon-Aware Computing}: Schedule workloads during renewable peaks, choose cleaner regions.\\
+                \textbf{Circular Economy}: Modular design, extended lifecycles, repair/refurbish, responsible e-waste management.\\
+                \hline
+            \end{tabular}\\
+            \textbf{WCAG 2.2 POUR Principles}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Perceivable}: Contrast $\geq$ 4.5:1 normal, $\geq$ 3:1 large text; Alt text for images; Captions for videos; Multiple formats (text, audio, visual).\\
+                \textbf{Operable}: Keyboard accessible navigation; No seizure triggers; 44$\times$44px touch targets; Sufficient time limits; No keyboard traps.\\
+                \textbf{Understandable}: Plain language; Consistent navigation patterns; Clear error messages and guidance; Predictable behavior.\\
+                \textbf{Robust}: Valid semantic HTML; ARIA compatibility; Cross-platform assistive technology support; Future-proof markup.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Accessibility Testing}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Automated Tools}: axe, Lighthouse, WAVE, pa11y for CI integration and regression catching.\\
+                \textbf{Manual Testing}: Keyboard walkthrough, screen reader testing (NVDA/JAWS/VoiceOver), 200\% zoom test, color-blind simulators.\\
+                \textbf{User Testing}: Sessions with disabled participants, think-aloud protocols, remote setups supporting assistive tech.\\
+                \textbf{Code Practices}: Semantic HTML, ARIA only when necessary, proper labels, meaningful alt text, form error handling, headings and landmarks.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Risk Management Lifecycle}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{1. Context}: Define scope, assets, objectives $\rightarrow$ Risk management framework.\\
+                \textbf{2. Identify}: Threats, vulnerabilities, controls $\rightarrow$ Risk register.\\
+                \textbf{3. Analyze}: Likelihood $\times$ Impact assessment $\rightarrow$ Risk ratings.\\
+                \textbf{4. Evaluate}: Prioritize against risk appetite $\rightarrow$ Treatment priorities.\\
+                \textbf{5. Treat}: Avoid, Reduce, Transfer, Accept $\rightarrow$ Risk treatment plan.\\
+                \textbf{6. Monitor}: KRIs, incidents, effectiveness $\rightarrow$ Risk reports.\\
+                \textbf{7. Communicate}: Stakeholder updates $\rightarrow$ Risk dashboards.\\
+                \hline
+            \end{tabular}\\
+            \textbf{NIST Cybersecurity Framework 2.0}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Govern}: Risk governance, supply chain management. Controls: Policies, third-party risk management.\\
+                \textbf{Identify}: Asset management, risk assessment. Controls: Asset inventory, vulnerability scanning.\\
+                \textbf{Protect}: Access control, awareness training. Controls: MFA, security training, data encryption.\\
+                \textbf{Detect}: Monitoring, anomaly detection. Controls: SIEM, IDS/IPS, log analysis.\\
+                \textbf{Respond}: Response planning, communications. Controls: Incident playbooks, stakeholder comms.\\
+                \textbf{Recover}: Recovery planning, improvements. Controls: Backup restore, lessons learned.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Common Threats and Controls}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Social Engineering}: Phishing, pretexting. Tech: Email filtering, MFA. Admin: Security awareness training.\\
+                \textbf{Malware}: Ransomware, trojans. Tech: EDR/XDR, sandboxing. Admin: Incident response plan.\\
+                \textbf{Web Applications}: SQLi, XSS, CSRF. Tech: WAF, input validation. Admin: Secure coding standards.\\
+                \textbf{Network}: MitM, DDoS. Tech: Firewalls, IDS/IPS. Admin: Network segmentation policy.\\
+                \textbf{Insider Threats}: Data theft, sabotage. Tech: DLP, monitoring. Admin: Background checks, least privilege.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Industry Standards Organizations}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{IEEE}: Networking, software standards. Key: 802.3 Ethernet, 802.11 WiFi, 754 Floating Point.\\
+                \textbf{ISO/IEC}: Quality, security standards. Key: 9001 Quality, 27001 Security, 12207 Software Lifecycle.\\
+                \textbf{IETF}: Internet protocols via RFC process. Key: TCP/IP, HTTP, TLS.\\
+                \textbf{W3C}: Web technologies. Key: HTML, CSS, XML, accessibility guidelines.\\
+                \textbf{NIST}: US technology standards. Key: Cybersecurity Framework, SP 800 series.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+    \end{multicols}
+    \newpage
+    \begin{multicols}{3}
+        \noindent % Prevents indenting the first line of each column
+        \begin{gather*}
+            \textbf{Thomas-Kilmann Conflict Resolution}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Competing} (High Assert, Low Coop): Urgent decisions, unpopular changes. Example: Emergency security patch.\\
+                \textbf{Collaborating} (High Assert, High Coop): Complex problems, need buy-in. Example: Architecture decisions.\\
+                \textbf{Compromising} (Med Assert, Med Coop): Time pressure, equal power. Example: Resource allocation.\\
+                \textbf{Avoiding} (Low Assert, Low Coop): Minor issues, cooling off. Example: Personality clashes.\\
+                \textbf{Accommodating} (Low Assert, High Coop): Learning, relationship focus. Example: Mentoring situations.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Team Development Stages}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Forming}: Polite, uncertain behavior. Leadership: Provide structure, clear goals.\\
+                \textbf{Storming}: Conflict, resistance. Leadership: Facilitate discussions, mediate conflicts.\\
+                \textbf{Norming}: Cooperation emerging. Leadership: Establish standards, recognize progress.\\
+                \textbf{Performing}: High performance achieved. Leadership: Delegate, support, remove blockers.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Agile Frameworks Comparison}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Scrum}: 2-4 week sprints, product development focus. Practices: Sprint planning, daily standup, retrospective.\\
+                \textbf{Kanban}: Continuous flow, support/maintenance focus. Practices: WIP limits, pull system, flow metrics.\\
+                \textbf{Scrumban}: Hybrid approach, variable workload. Practices: Sprint structure + flow optimization.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Scrum Framework}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Sprint Planning}: Define sprint goal, select work. Time: 4-8 hours. Participants: Scrum team.\\
+                \textbf{Daily Scrum}: Synchronize, identify blockers. Time: 15 minutes. Participants: Developers.\\
+                \textbf{Sprint Review}: Inspect increment, adapt backlog. Time: 2-4 hours. Participants: Scrum team + stakeholders.\\
+                \textbf{Sprint Retrospective}: Inspect team, adapt process. Time: 1.5-3 hours. Participants: Scrum team.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Kanban Metrics}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Lead Time}: Customer perspective. Calculation: Request $\rightarrow$ Delivery.\\
+                \textbf{Cycle Time}: Development efficiency. Calculation: Start work $\rightarrow$ Complete.\\
+                \textbf{Throughput}: Delivery rate. Calculation: Items completed per time period.\\
+                \textbf{WIP}: Work in progress. Calculation: Items in active states.\\
+                \textbf{Little's Law}: WIP = Throughput $\times$ Cycle Time.\\
+                \hline
+            \end{tabular}\\
+            \textbf{DORA Metrics}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Deployment Frequency}: Elite: On-demand; High: Weekly-Daily; Medium: Monthly-Weekly; Low: Monthly-Yearly.\\
+                \textbf{Lead Time}: Elite: <1 day; High: 1 day-1 week; Medium: 1 week-1 month; Low: 1-6 months.\\
+                \textbf{Change Failure Rate}: Elite: 0-15\%; High: 16-30\%; Medium: 31-45\%; Low: 46-60\%.\\
+                \textbf{Recovery Time}: Elite: <1 hour; High: <1 day; Medium: 1 day-1 week; Low: 1 week-1 month.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{Career Development Process}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Self-Assessment}: Skills audit, values, interests $\rightarrow$ Personal profile.\\
+                \textbf{Market Research}: Role requirements, trends, salaries $\rightarrow$ Target role specification.\\
+                \textbf{Gap Analysis}: Current vs target capabilities $\rightarrow$ Development plan.\\
+                \textbf{Action Planning}: SMART goals, learning roadmap $\rightarrow$ Career development plan.\\
+                \textbf{Portfolio Building}: GitHub, LinkedIn, projects $\rightarrow$ Professional presence.\\
+                \hline
+            \end{tabular}\\
+            \textbf{CS Specialization Paths}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Machine Learning}: Python, statistics, math. Tools: TensorFlow, PyTorch, MLOps. Portfolio: Model training, deployed systems.\\
+                \textbf{Web Development}: Frontend/backend, APIs. Tools: React, Node.js, cloud. Portfolio: Full-stack applications.\\
+                \textbf{Data Science}: Statistics, visualization. Tools: Python/R, SQL, Tableau. Portfolio: Data analysis projects.\\
+                \textbf{Cybersecurity}: Risk, compliance, tools. Tools: Security frameworks. Portfolio: Security assessments.\\
+                \textbf{DevOps}: Automation, monitoring. Tools: Docker, K8s, CI/CD. Portfolio: Infrastructure as code.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Professional Presence Best Practices}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{GitHub}: Professional profile, high-quality READMEs, meaningful commit messages, regular contributions, comprehensive documentation.\\
+                \textbf{LinkedIn}: Keyword-rich headline, STARR examples in About, achievement-focused experience bullets, relevant endorsed skills, consistent engagement.\\
+                \textbf{Networking}: Give-first approach (5:1 ratio), multi-platform presence, weekly engagement, event participation, systematic follow-up.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Quick Reference - Communication Style Selection}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Emergency incident}: Direct \& Decisive + Empathetic (opening).\\
+                \textbf{Performance feedback}: Firm but Fair + Supportive.\\
+                \textbf{Project negotiation}: Assertive + Diplomatic.\\
+                \textbf{Team brainstorming}: Collaborative + Persuasive (to decide).\\
+                \textbf{Client presentation}: Persuasive + Adaptable.\\
+                \textbf{Stakeholder conflict}: Diplomatic + Collaborative.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Legal/Ethical Quick Assessment}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Data collection}: Legal - Legal basis under UK GDPR? Ethical - Proportionate to purpose?\\
+                \textbf{AI system}: Legal - Complies with equality law? Ethical - Fair across demographics?\\
+                \textbf{Security measure}: Legal - Lawful interception authority? Ethical - Respects privacy expectations?\\
+                \textbf{Open source use}: Legal - License compatibility? Ethical - Attribution and contribution?\\
+                \hline
+            \end{tabular}\\
+            \textbf{Incident Response Phases}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Detection}: Monitor alerts, triage. Target: Minutes.\\
+                \textbf{Containment}: Isolate, prevent spread. Target: <1 hour.\\
+                \textbf{Eradication}: Remove cause, patch. Target: <4 hours.\\
+                \textbf{Recovery}: Restore services, verify. Target: <8 hours.\\
+                \textbf{Lessons Learned}: Document, improve. Target: Within 1 week.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \textbf{ACM Code of Ethics - Core Principles}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{General Principles}:\\
+                1. Contribute to society and human well-being.\\
+                2. Avoid harm to others.\\
+                3. Be honest and trustworthy.\\
+                4. Be fair and take action not to discriminate.\\
+                5. Respect the work required to produce new ideas.\\
+                6. Respect privacy.\\
+                7. Honor confidentiality.\\
+                \textbf{Professional Responsibilities}:\\
+                - Maintain high professional competence.\\
+                - Accept and provide appropriate professional review.\\
+                - Give comprehensive evaluations of systems.\\
+                - Perform work only in areas of competence.\\
+                - Foster public awareness and understanding.\\
+                \textbf{Leadership Principles}:\\
+                - Ensure public good is central concern.\\
+                - Enhance quality of working life.\\
+                - Be cautious when modifying systems.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Ethical Decision-Making Checklist}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{1. Stakeholders}: Who is affected? Who has power? $\rightarrow$ Map all affected parties.\\
+                \textbf{2. Harms/Benefits}: What are potential outcomes? $\rightarrow$ Risk assessment.\\
+                \textbf{3. Rights}: What rights are at stake? $\rightarrow$ Privacy, autonomy, fairness analysis.\\
+                \textbf{4. Alternatives}: What other approaches exist? $\rightarrow$ Consider multiple options.\\
+                \textbf{5. Proportionality}: Are measures proportionate to risk? $\rightarrow$ Balance analysis.\\
+                \textbf{6. Transparency}: Can decision be publicly justified? $\rightarrow$ Accountability test.\\
+                \hline
+            \end{tabular}\\
+            \textbf{Sustainability Action Priorities}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Immediate}: Turn off idle resources, right-size instances. Metrics: Cost reduction, utilization.\\
+                \textbf{Short-term}: Optimize algorithms, implement caching. Metrics: Performance improvement.\\
+                \textbf{Medium-term}: Move to cleaner regions, carbon-aware scheduling. Metrics: Carbon reduction.\\
+                \textbf{Long-term}: Design for longevity, circular economy. Metrics: Lifecycle extension.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+    \end{multicols}
+    \newpage
+    \begin{multicols}{3}
+        \noindent % Prevents indenting the first line of each column
+        \begin{gather*}
+            \textbf{Abbreviations and Acronyms}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{ACM}: Association for Computing Machinery\\
+                \textbf{ADR}: Architecture Decision Record\\
+                \textbf{AI}: Artificial Intelligence\\
+                \textbf{API}: Application Programming Interface\\
+                \textbf{ARIA}: Accessible Rich Internet Applications\\
+                \textbf{AT}: Assistive Technology\\
+                \textbf{BCP}: Business Continuity Planning\\
+                \textbf{BLUF}: Bottom Line Up Front\\
+                \textbf{BCS}: British Computer Society\\
+                \textbf{CAR}: Challenge-Action-Result\\
+                \textbf{CDPA}: Copyright, Designs and Patents Act\\
+                \textbf{CI/CD}: Continuous Integration/Deployment\\
+                \textbf{CIA}: Confidentiality, Integrity, Availability\\
+                \textbf{CIS}: Center for Internet Security\\
+                \textbf{CMA}: Computer Misuse Act\\
+                \textbf{CO$_2$e}: Carbon Dioxide Equivalent\\
+                \textbf{CUE}: Carbon Usage Effectiveness\\
+                \textbf{CV}: Curriculum Vitae\\
+                \textbf{CVSS}: Common Vulnerability Scoring System\\
+                \textbf{DACI}: Driver, Approver, Contributors, Informed\\
+                \textbf{DMCA}: Digital Millennium Copyright Act\\
+                \textbf{DORA}: DevOps Research and Assessment\\
+                \textbf{DPA}: Data Protection Act\\
+                \textbf{DPIA}: Data Protection Impact Assessment\\
+                \textbf{DPO}: Data Protection Officer\\
+                \textbf{DR}: Disaster Recovery\\
+                \textbf{EDR/XDR}: Endpoint/Extended Detection Response\\
+                \textbf{EIA}: Ethical Impact Assessment\\
+                \textbf{EoL}: End-of-Life\\
+                \textbf{EPR}: Extended Producer Responsibility\\
+                \textbf{FAIR}: Factor Analysis of Information Risk\\
+                \textbf{GDPR}: General Data Protection Regulation\\
+                \textbf{HCI}: Human-Computer Interaction\\
+                \textbf{HSM/KMS}: Hardware Security Module/Key Management\\
+                \textbf{ICO}: Information Commissioner's Office\\
+                \textbf{ICT}: Information and Communication Technologies\\
+                \textbf{IDS/IPS}: Intrusion Detection/Prevention System\\
+                \textbf{IEEE}: Institute of Electrical Electronics Engineers\\
+                \textbf{IETF}: Internet Engineering Task Force\\
+                \textbf{IoT}: Internet of Things\\
+                \textbf{IP}: Intellectual Property\\
+                \textbf{IPA}: Investigatory Powers Act\\
+                \textbf{IPO}: Intellectual Property Office\\
+                \textbf{IR}: Incident Response\\
+                \textbf{ISMS}: Information Security Management System\\
+                \textbf{ISO/IEC}: International Organization for Standardization\\
+                \textbf{IT}: Information Technology\\
+                \textbf{KRI}: Key Risk Indicator\\
+                \textbf{LCA}: Life Cycle Assessment\\
+                \textbf{MFA}: Multi-Factor Authentication\\
+                \textbf{ML}: Machine Learning\\
+                \textbf{MTTR/MTTD}: Mean Time To Repair/Detect\\
+                \textbf{NIST}: National Institute of Standards Technology\\
+                \textbf{NIS}: Network and Information Systems\\
+                \textbf{OKRs}: Objectives and Key Results\\
+                \textbf{OWASP}: Open Web Application Security Project\\
+                \textbf{PDCA}: Plan-Do-Check-Act\\
+                \textbf{PECR}: Privacy Electronic Communications Regulations\\
+                \textbf{PII}: Personally Identifiable Information\\
+                \textbf{POUR}: Perceivable, Operable, Understandable, Robust\\
+                \textbf{PPA}: Power Purchase Agreement\\
+                \textbf{PREP}: Point-Reason-Example-Point\\
+                \textbf{PSBAR}: Public Sector Bodies Accessibility Regulations\\
+                \textbf{PSBPA}: Problem-Solution-Benefit-Proof-Ask\\
+                \textbf{PUE}: Power Usage Effectiveness\\
+                \textbf{Q\&A}: Questions and Answers\\
+                \textbf{RACI}: Responsible, Accountable, Consulted, Informed\\
+                \textbf{RBAC/ABAC}: Role/Attribute-Based Access Control\\
+                \textbf{RFC}: Request for Comments\\
+                \textbf{RoHS}: Restriction of Hazardous Substances\\
+                \textbf{ROI}: Return on Investment\\
+                \textbf{RTL}: Right-to-Left\\
+                \textbf{SBOM}: Software Bill of Materials\\
+                \textbf{SCQA}: Situation-Complication-Question-Answer\\
+                \textbf{SDLC}: Software Development Life Cycle\\
+                \textbf{SIEM/SOAR}: Security Information Event Management\\
+                \textbf{SLA}: Service Level Agreement\\
+                \textbf{SLO}: Service Level Objective\\
+                \textbf{SMART}: Specific, Measurable, Achievable, Relevant, Time-bound\\
+                \textbf{SQL/SQLi}: Structured Query Language/Injection\\
+                \textbf{STARR}: Situation-Task-Actions-Results-Reflection\\
+                \textbf{TKI}: Thomas-Kilmann Instrument\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{TLS}: Transport Layer Security\\
+                \textbf{UGC}: User-Generated Content\\
+                \textbf{UK GDPR}: UK General Data Protection Regulation\\
+                \textbf{UX/UI}: User Experience/User Interface\\
+                \textbf{V\&V}: Verification and Validation\\
+                \textbf{WAF}: Web Application Firewall\\
+                \textbf{WCAG}: Web Content Accessibility Guidelines\\
+                \textbf{WEEE}: Waste Electrical and Electronic Equipment\\
+                \textbf{WIP}: Work in Progress\\
+                \textbf{WUE}: Water Usage Effectiveness\\
+                \textbf{XSS/CSRF}: Cross-Site Scripting/Request Forgery\\
+                \textbf{ZTNA}: Zero Trust Network Access\\
+                \hline
+            \end{tabular}\\
+            \textbf{Key Terms and Definitions}\\
+            \begin{tabular}{|m{6cm}|}
+                \hline
+                \textbf{Accessibility}: Design for people with disabilities.\\
+                \textbf{Agile}: Iterative software development emphasizing collaboration.\\
+                \textbf{Algorithm}: Step-by-step procedure for solving problems.\\
+                \textbf{Asset}: Anything of value requiring protection.\\
+                \textbf{Assertiveness}: Direct, honest, respectful communication.\\
+                \textbf{Audit}: Systematic examination for compliance.\\
+                \textbf{Authentication}: Verifying user/system identity.\\
+                \textbf{Authorization}: Determining user permissions.\\
+                \textbf{Bias}: Prejudice favoring/against something.\\
+                \textbf{Carbon Footprint}: Total GHG emissions caused.\\
+                \textbf{Circular Economy}: Eliminating waste through resource reuse.\\
+                \textbf{Cloud Computing}: On-demand IT resources over internet.\\
+                \textbf{Compliance}: Conforming to rules/regulations/standards.\\
+                \textbf{Cryptography}: Securing info by transformation.\\
+                \textbf{Cybersecurity}: Protection of digital systems.\\
+                \textbf{Digital Divide}: Gap in technology access.\\
+                \textbf{E-waste}: Discarded electronic devices.\\
+                \textbf{Encryption}: Converting info to prevent access.\\
+                \textbf{Ethics}: Moral right and wrong philosophy.\\
+                \textbf{Framework}: Basic underlying structure.\\
+                \textbf{Governance}: Rules/systems for control/direction.\\
+                \textbf{Heuristic}: Practical problem-solving approach.\\
+                \textbf{Inclusive Design}: Considering human diversity.\\
+                \textbf{Interoperability}: Different systems working together.\\
+                \textbf{Kanban}: Visual workflow management method.\\
+                \textbf{Legacy System}: Outdated but still-used system.\\
+                \textbf{Malware}: Software designed to disrupt/damage.\\
+                \textbf{Metadata}: Data about other data.\\
+                \textbf{Methodology}: System of methods in study area.\\
+                \textbf{Metrics}: Standards measuring efficiency/performance.\\
+                \textbf{Phishing}: Fraudulent attempt to obtain sensitive info.\\
+                \textbf{Privacy}: Right to freedom from intrusion.\\
+                \textbf{Protocol}: Rules for data transmission.\\
+                \textbf{Ransomware}: Malware encrypting files for payment.\\
+                \textbf{Redundancy}: Extra components for reliability.\\
+                \textbf{Refactoring}: Restructuring code without changing behavior.\\
+                \textbf{Resilience}: Ability to recover/adapt quickly.\\
+                \textbf{Risk}: Possibility of harmful occurrence.\\
+                \textbf{Scalability}: System handling increased workload.\\
+                \textbf{Scrum}: Agile framework with iterative sprints.\\
+                \textbf{Security}: Protection against threats.\\
+                \textbf{Stakeholder}: Person/group with interest/concern.\\
+                \textbf{Sustainability}: Meeting present needs without compromising future.\\
+                \textbf{Threat}: Potential danger exploiting vulnerability.\\
+                \textbf{Transparency}: Operating with visible actions.\\
+                \textbf{Universal Design}: Products usable by all without adaptation.\\
+                \textbf{Usability}: Ease of use and learnability.\\
+                \textbf{Vulnerability}: Exploitable system weakness.\\
+                \textbf{Waterfall}: Sequential software development.\\
+                \textbf{Zero Trust}: Security requiring verification from everyone.\\
+                \hline
+            \end{tabular}\\
+        \end{gather*}
+        \begin{gather*}
+        \end{gather*}
+    \end{multicols}
+
+\end{document}

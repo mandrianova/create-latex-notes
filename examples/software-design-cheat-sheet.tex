@@ -1,0 +1,516 @@
+\documentclass[10pt,a4paper]{article}
+
+% Set page margins
+\usepackage[margin=0.5cm]{geometry}
+
+% For using small fonts
+\usepackage{microtype}
+\usepackage{amsmath} % For math formulas
+\usepackage{color} % For coloring cells
+\usepackage{array} % For centering in tabular
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+% For 3-column layout
+\usepackage{multicol}
+\setlength{\columnsep}{0.2cm}
+
+\usepackage{stmaryrd}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{verbatim}
+\usepackage{amssymb}
+
+% Tikz styles
+\tikzstyle{startstop} = [rectangle, rounded corners,
+minimum width=2cm,
+minimum height=0.5cm,
+text centered,
+draw=black]
+
+\tikzstyle{io} = [trapezium,
+trapezium stretches=true, % A later addition
+trapezium left angle=70,
+trapezium right angle=110,
+minimum width=2cm,
+minimum height=0.5cm, text centered,
+draw=black]
+
+\tikzstyle{process} = [rectangle,
+minimum width=2cm,
+minimum height=0.5cm,
+text centered,
+text width=2cm,
+draw=black]
+
+\tikzstyle{decision} = [diamond,
+minimum width=2cm,
+minimum height=0.5cm,
+text centered,
+draw=black]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+\begin{document}
+\scriptsize
+\begin{multicols}{3}
+\noindent % Prevents indenting the first line of each column
+\begin{gather*}
+    \text{Software Testing}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{White Box Testing}: Testing based on the knowledge of the internal logic of the system’s code.\\
+        \textbf{Black Box Testing}: Testing without looking at the internal code structure, focusing on inputs and expected outputs.\\
+        \textbf{Step-by-Step Testing}: Systematic testing method that checks each function or module individually and in combination.\\
+        \textbf{Unit Testing}: Testing individual units or components of the software.\\
+        \textbf{Integration Testing}: Testing the combined units or components.\\
+        \textbf{System Testing}: Testing the entire system as a whole.\\
+        \textbf{Acceptance Testing}: Testing to ensure the system meets requirements.\\
+        \hline
+        \textbf{Interface Testing}: Testing the interfaces between components.\\
+        \textbf{Exercising Data Structures}: Testing the data structures used in the software.\\
+        \textbf{Boundary Conditions}:  Testing the edges or limits of the conditions under which a module operates.\\
+        \textbf{Execution Paths}: Testing all possible paths through a module.\\
+        \textbf{Error Handling}: Testing how the software handles errors.\\
+        \hline
+    \end{tabular}\\
+    \text{Usability Testing}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        The extent to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency, and satisfaction in a specified context of use.\\
+        \textbf{Effectiveness}: The accuracy and completeness with which users achieve specified goals.\\
+        \textbf{Efficiency}: The resources expended in relation to the accuracy and completeness of goals achieved.\\
+        \textbf{Satisfaction}: The comfort and acceptability of the work system to its users and other people affected by its use.\\
+        \hline
+    \end{tabular}\\
+    \text{Usability Principles}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Visibility of System Status}: Keep users informed about what is going on.\\
+        \textbf{Match Between System and the Real World}: Speak the users' language.\\
+        \textbf{User Control and Freedom}: Provide an easy way to undo actions.\\
+        \textbf{Consistency and Standards}: Follow conventions and standards.\\
+        \textbf{Error Prevention}: Prevent errors before they occur.\\
+        \textbf{Recognition Rather Than Recall}: Make objects, actions, and options visible.\\
+        \textbf{Flexibility and Efficiency of Use}: Accelerators for expert users.\\
+        \textbf{Aesthetic and Minimalist Design}: Dialogues should not contain information that is irrelevant or rarely needed.\\
+        \textbf{Help Users Recognize, Diagnose, and Recover from Errors}: Error messages should be expressed in plain language.\\
+        \textbf{Help and Documentation}: Provide help and documentation.\\
+        \hline
+    \end{tabular}\\
+    \text{Accessibility Testing}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        Accessibility Testing is the extent to which a products, systems, services, or environments can be used by \textbf{people from a population with the widest range of characteristics and capabilities} to achieve a specified goal in a specified context of use.\\
+        \textbf{Accessibility Testing}: Testing to ensure that software is accessible to people with disabilities.\\
+        \textbf{Screen Reader Testing}: Testing to ensure that screen readers can read the content.\\
+        \textbf{Keyboard Navigation Testing}: Testing to ensure that the software can be navigated using a keyboard.\\
+        \textbf{Color Contrast Testing}: Testing to ensure that the color contrast is sufficient for people with visual impairments.\\
+        \textbf{Text Size Testing}: Testing to ensure that the text size can be adjusted.\\
+        \textbf{Focus Testing}: Testing to ensure that the focus is visible and can be navigated.\\
+        \hline
+    \end{tabular}\\
+\end{gather*}
+\begin{gather*}
+    \text{Git Commands}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{git init}: Initialize a new Git repository.\\
+        \textbf{git clone <url>}: Clone a repository into a new directory.\\
+        \textbf{git add <file>}: Add file contents to the index.\\
+        \textbf{git commit -m <message>}: Record changes to the repository.\\
+        \textbf{git push <remote> <branch>}: Update remote refs along with associated objects.\\
+        \textbf{git pull <remote> <branch>}: Fetch from and integrate with another repository or a local branch.\\
+        \textbf{git branch <branch>}: List, create, or delete branches.\\
+        \textbf{git checkout <branch>}: Switch branches or restore working tree files.\\
+        \textbf{git merge <branch>}: Join two or more development histories together.\\
+        \textbf{git rebase <branch>}: Reapply commits on top of another base tip.\\
+        \textbf{git log --oneline}: Show commit logs.\\
+        \textbf{git status -s}: Show the working tree status.\\
+        \hline
+    \end{tabular}\\
+    \text{Software Development Methodologies}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Test-Driven Development (TDD):}\\
+        \textbf{Red}: Write a test that fails.\\
+        \textbf{Green}: Write the minimum code to pass the test.\\
+        \textbf{Refactor}: Improve the code without changing its behavior.\\
+        \textbf{First Law}: Write a Failing Unit Test Before Production Code\\
+        \textbf{Second Law}: Write Minimal Unit Tests\\
+        \textbf{Third Law}: Write Minimal Production Code\\
+        \hline
+        \textbf{Design Before Implementation. Reasons}:\\
+        \textbf{1.} To manage complexity.\\
+        \textbf{2.} To ensure that the system meets requirements before significant resources are invested in implementation.\\
+        \hline
+    \end{tabular}\\
+    \text{Assertions}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Assertions}: Statements that assert the truth of a condition.\\
+        \textbf{Runtime Assertions}: Used to check conditions at runtime.\\
+        \textbf{Design by Contract}: A software design approach that uses assertions to define the contract between functions.\\
+        \textbf{Unit Test Assertions}: Used to check conditions in unit tests.\\
+        \textbf{Compile-Time Assertions}: Used to check conditions at compile time.\\
+        \textbf{Preconditions}: Conditions that must be true before a function is called.\\
+        \textbf{Postconditions}: Conditions that must be true after a function is called.\\
+        \textbf{Invariants}: Conditions that must always be true.\\
+        \textbf{Assertions}: Used to check preconditions, postconditions, and invariants.\\
+        \textbf{Benefits}:\\
+        \textbf{1.} Help to detect bugs early.\\
+        \textbf{2.} Document the code.\\
+        \textbf{3.} Improve code quality.\\
+        \hline
+    \end{tabular}\\
+    \text{Assertions handling options}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Ignore}: Ignore the assertion.\\
+        \textbf{Log}: Log the assertion.\\
+        \textbf{Throw}: Throw an exception.\\
+        \textbf{Abort}: Abort the program.\\
+        \textbf{Retry}: Retry the operation.\\
+        \textbf{Continue}: Continue the operation.\\
+        \hline
+    \end{tabular}\\
+    \text{Exception Handling}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Exception Handling}: A mechanism to handle runtime errors.\\
+        \textbf{Try-Catch Block}: Used to catch exceptions.\\
+        \textbf{Throw}: Used to throw an exception.\\
+        \textbf{Checked Exceptions}: Must be caught or declared.\\
+        \textbf{Unchecked Exceptions}: Do not need to be caught or declared.\\
+        \textbf{Finally Block}: Used to execute code after a try-catch block.\\
+        \textbf{Exception Hierarchy}:\\
+        \textbf{1.} Throwable\\
+        \textbf{2.} Error\\
+        \textbf{3.} Exception\\
+        \textbf{4.} RuntimeException\\
+        \hline
+    \end{tabular}\\
+    \text{Exceptions vs. Assertions}\\
+    \begin{tabular}{|m{2.8cm}|m{2.8cm}|}
+        \hline
+        \textbf{Exceptions} & \textbf{Assertions}\\
+        \hline
+        Used for handling errors & Used for checking conditions\\
+        Can be caught and handled & Cannot be caught and handled\\
+        Slows down the program & Does not slow down the program\\
+        Used for runtime errors & Used for logic errors\\
+        \hline
+    \end{tabular}\\
+\end{gather*}
+\begin{gather*}
+    \text{EARS: Easy Approach to Requirements Syntax}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Generic requirements syntax}: <optional preconditions> <optional trigger> the <system name> shall <system response>.\\
+        \textbf{Ubiquitous requirements}: The <system name> shall <system response>.\\
+        Defines fundamental properties of the system.\\
+        Example: The control system shall prevent engine overspeed.\\
+        \textbf{Event-driven requirements}: When <optional preconditions> <trigger>, the <system name> shall <system response>.\\
+        Initiates when and only when a specific event occurs.\\
+        Example: When the user presses the brake pedal, the vehicle shall stop.\\
+        \textbf{Unwanted behaviours}: IF <optional preconditions> <trigger>, THEN the <system name> shall not <system response>.\\
+        All situations that are undesirable.\\
+        Example: If the user enters an incorrect password, the system shall not log in.\\
+        \textbf{State-driven requirements}: WHILE <in a specific state>, the <system name> shall <system response>.\\
+        Describes the system's behavior in a specific state.\\
+        Example: While the engine is running, the system shall monitor the oil pressure.\\
+        \textbf{Optional features}: WHERE <feature is included>, the <system name> shall <system response>.\\
+        An optional feature requirement is applicable only in systems that include a particular feature.\\
+        Example: Where the system includes a GPS module, the system shall display the vehicle's location.\\
+        \hline
+    \end{tabular}\\
+    \text{Secure Programming}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Secure Coding}: Writing code that is resistant to attack.\\
+        \textbf{Secure Development Lifecycle}: A process for building security into software.\\
+        \textbf{Threat Modeling}: Identifying and mitigating security threats.\\
+        \textbf{Input Validation}: Validating input to prevent attacks.\\
+        \textbf{Output Encoding}: Encoding output to prevent attacks.\\
+        \textbf{SQL Injection}: Injecting SQL code into a database query.\\
+        \textbf{Cross-Site Scripting (XSS)}: Injecting malicious scripts into web pages.\\
+        \textbf{Cross-Site Request Forgery (CSRF)}: Forging requests to perform unauthorized actions.\\
+        \textbf{Clickjacking}: Tricking users into clicking on hidden elements.\\
+        \textbf{Session Fixation}: Fixing a user's session ID to gain unauthorized access.\\
+        \textbf{Secure Cookies}: Using secure and HttpOnly flags for cookies.\\
+        \textbf{Content Security Policy (CSP)}: Preventing XSS attacks by restricting content sources.\\
+        \textbf{Transport Layer Security (TLS)}: Encrypting data in transit.\\
+        \hline
+    \end{tabular}\\
+    \text{OWASP Secure Coding Guidelines}\\
+    \begin{tabular}{|m{6cm}|}
+        \hline
+        \textbf{Input Validation}: Always validate input to ensure it conforms to expected length, format, and type before using it.\\
+        \textbf{Output Encoding}: Encode output to prevent Cross-Site Scripting (XSS) attacks.\\
+        \textbf{Authentication and Password Management}: Use strong authentication and password management practices.\\
+        \textbf{Session Management}: Use secure session management practices.\\
+        \textbf{Access Control}: Implement access control to restrict unauthorized access.\\
+        \textbf{Data Protection}: Protect sensitive data with encryption both in transit and at rest.\\
+        \textbf{Error Handling and Logging}: Implement proper error handling and logging to prevent information leakage.\\
+        \textbf{Data Validation}: Validate data to ensure it is safe and consistent.\\
+        \textbf{Use of Security Features}: Use security features provided by the platform.\\
+        \textbf{Regular Security Testing}: Regularly test the security of your application.\\
+        \hline
+    \end{tabular}\\
+\end{gather*}
+\end{multicols}
+\setlength{\columnsep}{10pt}
+    \begin{multicols}{3}
+\noindent % Prevents indenting the first line of each column
+\begin{minipage}{\columnwidth}
+\centerline{Module Cohesion - Content within modules}
+\begin{verbatim}
+class User:
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+
+  def update_age(self, new_age):
+    self.age = new_age
+
+  def get_user_data(self):
+    return f"Name: {self.name}, Age: {self.age}"
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Communicational Cohesion}: Elements operate on the same data or are involved in the same task.\\
+    \textbf{Generally okay}. Reduces coupling and promotes better organization within the module.\\
+    \textbf{Example}: Combining modules that operate on the same inputs and outputs.\\
+    \hline
+\end{tabular}
+\begin{verbatim}
+def calculate_area(radius):
+  return 3.14 * radius * radius
+
+def calculate_circumference(radius):
+  return 2 * 3.14 * radius
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Functional Cohesion}: All parts of the module perform a single well-defined task.\\
+    \textbf{Best type}. Enhances modularity, makes the module's purpose clear, improves maintainability.\\
+    \textbf{Example}: Modules working together towards a specific defined goal.\\
+    \hline
+\end{tabular}
+\begin{verbatim}
+def handle_input(choice, data):
+    if choice == 'add':
+        return add_data(data)
+    elif choice == 'delete':
+        return delete_data(data)
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Logical Cohesion}: Elements perform similar activities as dictated by some controlling logic.\\
+    \textbf{Less desirable}. Can become complex and harder to maintain.\\
+    \textbf{Example}: Modules doing similar things but not directly related, e.g., different cases in a switch statement.\\
+    \hline
+\end{tabular}
+\begin{verbatim}
+def process_order(order):
+    validate_order(order)
+    calculate_total(order)
+    submit_order(order)
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Procedural Cohesion}: Elements contribute to a series of steps in a procedure.\\
+    \textbf{Moderately okay}. Weaker than functional cohesion; related by sequence rather than function.\\
+    \textbf{Example}: Parts of a procedure placed together without necessarily working on the same data.\\
+    \hline
+\end{tabular}
+\begin{verbatim}
+def fetch_data():
+    return [1, 2, 3, 4]
+
+def process_data(data):
+    return [x * 2 for x in data]
+
+def display_data(processed_data):
+    print(processed_data)
+
+data = fetch_data()
+processed_data = process_data(data)
+display_data(processed_data)
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Sequential Cohesion}: The output of one part is the input to another, forming a pipeline.\\
+    \textbf{Generally okay}. Useful in stream processing but can be less flexible.\\
+    \textbf{Example}: Order of execution-based grouping of modules, even if functionalities differ.\\
+    \hline
+\end{tabular}
+\begin{verbatim}
+def initialize_app():
+    setup_logging()
+    load_config()
+    initialize_database()
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+        \hline
+        \textbf{Temporal Cohesion}: Elements involved in activities related in time.\\
+        \textbf{Not ideal}. Can lead to a module doing too many unrelated tasks.\\
+        \textbf{Example}: Modules grouped by the timing of operations, such as startup or cleanup routines.\\
+        \hline
+\end{tabular}
+\end{minipage}
+\begin{minipage}{\columnwidth}
+    \begin{verbatim}
+def generate_report():
+    calculate_sales()
+    send_email()
+    update_inventory()
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Coincidental Cohesion}: No meaningful relationship between the elements; they are just grouped together.\\
+    \textbf{Worst type}. Leads to confusion and maintenance difficulties.\\
+    \textbf{Example}: Modules with unrelated functions grouped together.\\
+    \hline
+\end{tabular}\\\\
+\centerline{Module Coupling - Interaction between modules}
+\begin{verbatim}
+import os
+
+def read_file(file_name):
+    directory = os.getcwd()
+    file_path = os.path.join(directory, file_name)
+    with open(file_path) as file:
+        return file.read()
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Common Environment Coupling}: Modules share an environment.\\
+    \textbf{Less desirable}. Makes modules dependent on the environment they share.\\
+    \textbf{Example}: Modules sharing a file system.\\
+    \hline
+\end{tabular}
+\begin{verbatim}
+class User:
+    def __init__(self, name):
+        self.name = name
+
+def access_user_name(user):
+    return user.name
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Content Coupling}: One module accesses the internals of another.\\
+    \textbf{Worst type}. Makes modules dependent on each other's implementation.\\
+    \textbf{Example}: One module accessing the data of another.\\
+    \hline
+\end{tabular}
+\begin{verbatim}
+def process_order(order, is_expedited):
+    if is_expedited:
+        expedite_order(order)
+    else:
+        regular_order(order)
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Control Coupling}: One module controls the behavior of another.\\
+    \textbf{Less desirable}. Makes modules dependent on the control flow of another.\\
+    \textbf{Example}: One module passing control information to another.\\
+    \hline
+\end{tabular}
+\begin{verbatim}
+def calculate_discount(price, discount):
+    return price * (1 - discount)
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Data Coupling}: Modules interact by passing data between them (input-output coupling)\\
+    \textbf{Generally okay}. Makes modules dependent on the data they share.\\
+    \textbf{Example}: Modules passing data to each other.\\
+    \hline
+\end{tabular}
+\begin{verbatim}
+global_value = 10
+
+def modify_value():
+    global global_value
+    global_value += 5
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Common Coupling}: Modules share global data.\\
+    \textbf{Not ideal}. Makes modules dependent on global state.\\
+    \textbf{Example}: Modules sharing global variables.\\
+    \hline
+\end{tabular}
+\begin{verbatim}
+class Order:
+    def __init__(self, product, quantity):
+        self.product = product
+        self.quantity = quantity
+
+def calculate_order(order):
+    return order.quantity * order.product.price
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Stamp Coupling}: Modules share a composite data structure.\\
+    \textbf{Less desirable}. Makes modules dependent on the structure of shared data.\\
+    \textbf{Example}: Modules sharing a struct or class.\\
+    \hline
+\end{tabular}
+\end{minipage}
+\begin{minipage}{\columnwidth}
+    \begin{verbatim}
+class User:
+    def __init__(self, name):
+        self.name = name
+
+    def get_greeting(self):
+        return f"Hello, {self.name}!"
+
+def send_greeting(user):
+    print(user.get_greeting())
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Message Coupling}: Modules communicate by passing messages.\\
+    \textbf{Best type}. Makes modules independent of each other's implementation.\\
+    \textbf{Example}: Modules communicating through message passing.\\
+    \hline
+\end{tabular}
+    \begin{verbatim}
+def complex_function(a, b, c, d):
+    if a > b:
+        return d / c
+    elif b > c:
+        return a * b * d
+    else:
+        return a + b + c + d
+\end{verbatim}
+\begin{tabular}{|m{0.94\textwidth}|}
+    \hline
+    \textbf{Pathological Coupling}: Modules are dependent on each other in a way that is difficult to understand.\\
+    \textbf{Worst type}. Makes modules difficult to maintain and understand.\\
+    \textbf{Example}: Modules with complex interdependencies.\\
+    \hline
+\end{tabular}\\
+    \centerline{Software Design Principles}
+    \begin{tabular}{|m{0.94\textwidth}|}
+        \hline
+        \textbf{DRY (Don't Repeat Yourself)}: Avoid duplication of code.\\
+        \textbf{KISS (Keep It Simple, Stupid)}: Keep designs simple and avoid complexity.\\
+        \textbf{YAGNI (You Aren't Gonna Need It)}: Don't add functionality until it's needed.\\
+        \textbf{SOLID}:\\
+        \textbf{Single Responsibility Principle}: A class should have only one reason to change.\\
+        \textbf{Open/Closed Principle}: A class should be open for extension but closed for modification.\\
+        \textbf{Liskov Substitution Principle}: Objects of a superclass should be replaceable with objects of its subclasses.\\
+        \textbf{Interface Segregation Principle}: Many client-specific interfaces are better than one general-purpose interface.\\
+        \textbf{Dependency Inversion Principle}: High-level modules should not depend on low-level modules. Both should depend on abstractions.\\
+        \textbf{Module Coupling}: The degree to which one module depends on another. Lower coupling is preferred for maintainability.\\
+        \textbf{Module Cohesion}: The degree to which elements inside a module belong together. Higher cohesion is preferred for maintainability.\\
+        \hline
+    \end{tabular}\\
+\end{minipage}
+\end{multicols}
+\end{document}

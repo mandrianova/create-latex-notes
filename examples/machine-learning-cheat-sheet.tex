@@ -1,0 +1,319 @@
+\documentclass[10pt,a4paper]{article}
+
+% Set page margins to maximize space
+\usepackage[margin=0.5cm]{geometry}
+
+% Typography and encoding
+\usepackage{microtype}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Math packages
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{stmaryrd}
+
+% Tables and layout
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+% Multi-column layout
+\usepackage{multicol}
+\setlength{\columnsep}{0.2cm}
+\setlength{\columnseprule}{0pt}
+
+% Prevent orphan headers
+\usepackage{needspace}
+
+% Graphics and diagrams
+\usepackage{tikz}
+\usetikzlibrary{automata,positioning,arrows,shapes}
+\usepackage{graphicx}
+
+% Lists
+\usepackage{enumitem}
+
+% Colors for emphasis
+\usepackage[dvipsnames]{xcolor}
+\definecolor{keywordcolor}{RGB}{0,0,128}
+\definecolor{formulacolor}{RGB}{128,0,0}
+
+% Symbols
+\usepackage{wasysym}
+
+% Custom commands for consistent formatting
+\newcommand{\keyword}[1]{\textbf{\textcolor{keywordcolor}{#1}}}
+\newcommand{\concept}[1]{\textbf{#1}}
+\newcommand{\formula}[1]{\textcolor{formulacolor}{$#1$}}
+
+% Custom command for topic sections (prevents orphan headers)
+% Usage: \topic{Title}{content}
+\newcommand{\topic}[2]{%
+    \needspace{4\baselineskip}% Ensure at least 4 lines available
+    \begin{samepage}% Keep title and table together
+    \noindent\begin{gather*}
+    \textbf{#1}\\
+    \begin{tabular}{|p{6cm}|}
+    \hline
+    #2\\
+    \hline
+    \end{tabular}
+    \end{gather*}\par\vspace{-4pt}%
+    \end{samepage}
+    \vspace{-4pt}
+}
+
+% Reduce spacing to maximum
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{0pt}
+\setlength{\belowdisplayskip}{0pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{0pt}
+
+% Remove page numbers to save space
+\pagestyle{empty}
+
+\begin{document}
+    \scriptsize
+
+    \begin{multicols}{3}
+        \raggedright
+        \setlength{\multicolsep}{0pt}
+
+        \topic{ML Fundamentals}{%
+            \concept{Supervised}: Labeled data (X,y), predict target. Classification (discrete) or regression (continuous).\\
+            \concept{Unsupervised}: No labels, find patterns. Clustering, dimensionality reduction, density estimation.\\
+            \concept{Semi-supervised}: Few labels + many unlabeled. Leverage structure from unlabeled data.\\
+            \concept{Train/Val/Test}: Train model, tune hyperparams on validation, final eval on test. Use stratified split for classification.\\
+            \concept{Overfitting}: Model too complex, memorizes noise. High variance, low bias. Fix: regularization, more data, simpler model, CV.\\
+            \concept{Underfitting}: Model too simple, misses signal. High bias, low variance. Fix: add features, increase complexity.\\
+            \concept{Bias-Variance Tradeoff}: $\text{Error} = \text{Bias}^2 + \text{Variance} + \text{Noise}$. Balance via model complexity.%
+        }
+
+        \topic{Linear Regression}{%
+            \concept{Simple}: $y = \beta_0 + \beta_1 x + \epsilon$\\
+            \concept{Multiple}: $\hat{y} = X\beta$, $\beta \in \mathbb{R}^{d+1}$\\
+            \concept{OLS Objective}: Minimize $J(\beta) = \frac{1}{m}\|y - X\beta\|_2^2$\\
+            \concept{Normal Equation}: $\hat{\beta} = (X^\top X)^{-1}X^\top y$\\
+            \concept{Gradient}: $\nabla J = -\frac{2}{m}X^\top(y - X\beta)$\\
+            \concept{GD Update}: $\beta \leftarrow \beta - \alpha \nabla J(\beta)$\\
+            \concept{Assumptions}: Linearity, independence, homoscedasticity, no multicollinearity, normal errors (for inference).\\
+            \concept{Ridge (L2)}: $J = \text{MSE} + \lambda\|\beta\|_2^2$. Shrinks coeffs, handles multicollinearity.\\
+            \concept{Lasso (L1)}: $J = \text{MSE} + \lambda\|\beta\|_1$. Feature selection (sets coeffs to 0).\\
+            \concept{Elastic Net}: $J = \text{MSE} + \alpha_1\|\beta\|_1 + \alpha_2\|\beta\|_2^2$. Combines L1/L2.%
+        }
+
+        \topic{Logistic Regression}{%
+            \concept{Binary Classification}: Predict $p(y=1|x)$\\
+            \concept{Sigmoid}: $\sigma(z) = \frac{1}{1+e^{-z}}$, $z = x^\top\beta$\\
+            \concept{Log-odds}: $\log\frac{p}{1-p} = x^\top\beta$\\
+            \concept{Loss (Log-loss)}: $J = -\frac{1}{m}\sum[y\log p + (1-y)\log(1-p)]$\\
+            \concept{Gradient}: $\nabla J = \frac{1}{m}X^\top(p - y)$, where $p = \sigma(X\beta)$\\
+            \concept{Decision}: $\hat{y} = \mathbb{1}[p \geq t]$, default $t=0.5$\\
+            \concept{Odds Ratio}: 1-unit increase in $x_j$ multiplies odds by $e^{\beta_j}$\\
+            \concept{Regularization}: Add $\lambda\|\beta\|_2^2$ or $\lambda\|\beta\|_1$ to prevent overfitting.\\
+            \concept{Multiclass}: One-vs-Rest (OvR) or Softmax (multinomial).%
+        }
+
+        \topic{Evaluation Metrics}{%
+            \concept{Classification}: Accuracy $= \frac{TP+TN}{\text{Total}}$\\
+            Precision $= \frac{TP}{TP+FP}$, Recall $= \frac{TP}{TP+FN}$\\
+            $F1 = 2 \cdot \frac{\text{Prec} \cdot \text{Rec}}{\text{Prec}+\text{Rec}}$\\
+            ROC-AUC: Area under ROC curve, [0,1]. 0.5=random, 1.0=perfect.\\
+            PR-AUC: Better for imbalanced data.\\
+            \concept{Regression}: MSE $= \frac{1}{n}\sum(y-\hat{y})^2$\\
+            RMSE $= \sqrt{\text{MSE}}$, MAE $= \frac{1}{n}\sum|y-\hat{y}|$\\
+            $R^2 = 1 - \frac{\sum(y-\hat{y})^2}{\sum(y-\bar{y})^2}$\\
+            Adjusted $R^2 = 1 - \frac{(1-R^2)(n-1)}{n-p-1}$%
+        }
+
+        \topic{k-NN}{%
+            \concept{Algorithm}: Find k closest points, majority vote (classification) or average (regression).\\
+            \concept{Distance}: Euclidean $d = \sqrt{\sum(x_i-y_i)^2}$\\
+            Manhattan $d = \sum|x_i-y_i|$\\
+            Minkowski $d = (\sum|x_i-y_i|^p)^{1/p}$\\
+            \concept{Choosing k}: Small k = noisy, large k = smooth. Use CV. Odd k for binary.\\
+            \concept{Scaling Critical}: Always scale features (StandardScaler).\\
+            \concept{Curse of Dimensionality}: Performance degrades in high dims.\\
+            \concept{Complexity}: Training $O(1)$, query $O(nd)$. Use KD-tree for speedup.%
+        }
+
+        \topic{Decision Trees}{%
+            \concept{Splits}: Recursive binary splits to maximize info gain or minimize impurity.\\
+            \concept{Entropy}: $H(S) = -\sum_c p_c \log_2 p_c$\\
+            \concept{Gini}: $G(S) = 1 - \sum_c p_c^2$\\
+            \concept{Info Gain}: $IG(S,A) = H(S) - \sum_v \frac{|S_v|}{|S|}H(S_v)$\\
+            \concept{MSE (Regression)}: $\text{MSE}(S) = \frac{1}{|S|}\sum(y_i - \bar{y}_S)^2$\\
+            \concept{Pruning}: Pre-pruning (max\_depth, min\_samples\_split/leaf) or post-pruning (cost-complexity).\\
+            \concept{Pros}: Interpretable, no scaling needed, handles non-linear, mixed types.\\
+            \concept{Cons}: High variance, unstable, prone to overfitting. Use ensembles.%
+        }
+
+        \topic{Random Forest}{%
+            \concept{Ensemble}: Bagging + random feature subspaces. Combines multiple decision trees.\\
+            \concept{Bagging}: Bootstrap samples with replacement. Each tree trained on different subset.\\
+            \concept{Feature Randomness}: At each split, consider random subset of features ($\sqrt{d}$ for classification).\\
+            \concept{Voting}: Classification = majority, regression = average.\\
+            \concept{OOB Error}: Out-of-bag samples for validation without separate test set.\\
+            \concept{Params}: n\_estimators (more trees = better, diminishing returns), max\_depth (None or tune), max\_features, min\_samples\_leaf, class\_weight.\\
+            \concept{Advantages}: Reduces overfitting, robust, handles missing values, feature importance.%
+        }
+
+        \topic{Gradient Boosting \& XGBoost}{%
+            \concept{Boosting}: Sequential learning, each tree corrects previous errors. Reduces bias.\\
+            \concept{Gradient Boosting}: Fit trees to negative gradients (residuals).\\
+            \concept{XGBoost}: Optimized gradient boosting. Regularization, parallel processing, handling missing values.\\
+            \concept{Key Params}: learning\_rate (shrinkage), n\_estimators, max\_depth.\\
+            \concept{Regularization}: alpha (L1), lambda (L2) to prevent overfitting.\\
+            \concept{Early Stopping}: Monitor validation error, stop when no improvement.\\
+            \concept{When to use}: Tabular data, competitions, need top accuracy. Tune carefully.%
+        }
+
+        \topic{SVM}{%
+            \concept{Goal}: Find hyperplane maximizing margin between classes.\\
+            \concept{Margin}: $\frac{2}{\|w\|}$, distance to nearest points (support vectors).\\
+            \concept{C Parameter}: Regularization. Small C = wide margin (high bias), large C = narrow margin (high variance).\\
+            \concept{Kernels}: Linear, RBF (Gaussian), polynomial, sigmoid.\\
+            \concept{RBF}: $K(x,x') = e^{-\gamma\|x-x'\|^2}$\\
+            \concept{Gamma}: RBF width. High $\gamma$ = tight fit, low $\gamma$ = smooth.\\
+            \concept{Multiclass}: One-vs-One (OvO, better for SVM) or One-vs-Rest (OvR).\\
+            \concept{Scaling Critical}: Always scale features.%
+        }
+
+        \topic{k-Means Clustering}{%
+            \concept{Algorithm}: 1) Init k centroids, 2) Assign points to nearest, 3) Update centroids to mean, 4) Repeat.\\
+            \concept{Objective}: Minimize WCSS $J = \sum_{i=1}^k \sum_{x \in C_i}\|x-\mu_i\|_2^2$\\
+            \concept{k-means++}: Smart initialization, better than random.\\
+            \concept{Choosing k}: Elbow method (plot WCSS vs k), Silhouette score.\\
+            \concept{Silhouette}: $s(i) = \frac{b(i)-a(i)}{\max\{a(i),b(i)\}}$, range [-1,1]. Higher better.\\
+            \concept{Limitations}: Assumes spherical clusters, sensitive to init/outliers, need to specify k.\\
+            \concept{Scaling Critical}: Always standardize features.%
+        }
+
+        \topic{DBSCAN \& HDBSCAN}{%
+            \concept{DBSCAN}: Density-based. Finds arbitrary shapes, handles noise.\\
+            \concept{Params}: eps (neighborhood radius), min\_samples (min neighbors for core point).\\
+            \concept{Core Point}: $\geq$ min\_samples neighbors in eps radius.\\
+            \concept{Border Point}: Reachable from core, but $<$ min\_samples neighbors.\\
+            \concept{Noise}: Not core or border, labeled -1.\\
+            \concept{HDBSCAN}: Handles variable densities, auto selects k. Uses mutual reachability distance, builds hierarchy.\\
+            \concept{Choosing eps}: k-distance plot (knee point), rule: min\_samples $\approx 2d$ or 5-10.\\
+            \concept{When to use}: Non-convex clusters, outliers present, unknown k.%
+        }
+
+        \topic{Hierarchical Clustering}{%
+            \concept{Agglomerative}: Bottom-up. Start with singletons, merge iteratively.\\
+            \concept{Divisive}: Top-down. Start with all, split recursively.\\
+            \concept{Linkage}: Single (min dist, chains), Complete (max dist, compact), Average (avg dist), Ward (min variance, Euclidean).\\
+            \concept{Dendrogram}: Tree showing merges/splits. Cut at threshold or desired k.\\
+            \concept{Complexity}: $O(n^2)$ memory/time. Good for moderate n.\\
+            \concept{Pros}: Hierarchy insight, flexible distances/linkages.\\
+            \concept{Cons}: Once merged, can't revise. Sensitive to noise.%
+        }
+
+        \topic{PCA}{%
+            \concept{Goal}: Linear DR, find orthogonal directions of max variance.\\
+            \concept{Steps}: 1) Center data, 2) Compute SVD: $X = U\Sigma V^\top$, 3) Project to first m components: $Z = XV_{:,1:m}$.\\
+            \concept{Explained Variance}: $\text{EVR}_j = \sigma_j^2 / \sum_i \sigma_i^2$. Choose m for cumulative EVR (e.g., 95\%).\\
+            \concept{Whitening}: Scale by $1/\sigma_j$. Can help some models, may amplify noise.\\
+            \concept{Pros}: Fast, interpretable, noise reduction.\\
+            \concept{Cons}: Linear only, sensitive to scaling, doesn't preserve distances.\\
+            \concept{Use}: Preprocessing for clustering, compression, visualization.%
+        }
+
+        \topic{t-SNE \& UMAP}{%
+            \concept{t-SNE}: Non-linear DR for 2D/3D visualization. Preserves local neighborhoods.\\
+            \concept{Params}: perplexity (5-50), learning\_rate (100-1000), n\_iter ($\geq$1000).\\
+            \concept{Pros}: Reveals local clusters visually.\\
+            \concept{Cons}: Doesn't preserve global structure, stochastic, can't transform new points easily.\\
+            \concept{UMAP}: Faster than t-SNE, preserves more global structure. Supports transform on new data.\\
+            \concept{Params}: n\_neighbors (local vs global), min\_dist (cluster tightness).\\
+            \concept{Use}: Visualization and exploratory analysis. Not for clustering directly.%
+        }
+
+        \topic{Cross-Validation}{%
+            \concept{K-Fold}: Split into k folds, train on k-1, test on 1. Repeat k times, average results.\\
+            \concept{Stratified K-Fold}: Maintains class distribution. Use for classification.\\
+            \concept{Leave-One-Out}: k=n. Expensive but useful for small datasets.\\
+            \concept{Time Series CV}: Respect temporal order. Train on past, test on future.\\
+            \concept{Why}: Estimate generalization error, detect overfitting, tune hyperparams.\\
+            \concept{Leakage Prevention}: Fit preprocessing (scaling, imputation) inside CV folds, not before split.%
+        }
+
+        \topic{Hyperparameter Tuning}{%
+            \concept{Grid Search}: Exhaustive search over param grid. Use GridSearchCV.\\
+            \concept{Random Search}: Random sampling from distributions. More efficient for large spaces.\\
+            \concept{Bayesian Optimization}: Probabilistic model guides search (e.g., Optuna, Hyperopt).\\
+            \concept{Early Stopping}: Monitor validation, stop when no improvement (boosting, neural nets).\\
+            \concept{Best Practices}: Use CV, track experiments, set random\_state for reproducibility.\\
+            \concept{Common Params}: C/alpha (regularization), max\_depth (trees), k (k-NN), learning\_rate (boosting).%
+        }
+
+        \topic{Feature Engineering}{%
+            \concept{Scaling}: StandardScaler ($z = \frac{x-\mu}{\sigma}$), MinMaxScaler ($x' \in [0,1]$). Critical for distance/margin-based models.\\
+            \concept{Encoding}: OneHotEncoder (categorical $\to$ binary), LabelEncoder (ordinal).\\
+            \concept{Polynomial}: Create $x^2, x_1x_2$ terms via PolynomialFeatures. Control overfitting with regularization.\\
+            \concept{Missing Values}: SimpleImputer (mean, median, mode, constant). Never drop without analysis.\\
+            \concept{Feature Selection}: SelectKBest, RFE, Lasso, feature\_importances\_ from trees.\\
+            \concept{Interactions}: Add $x_1 \cdot x_2$ if effect of one depends on another.%
+        }
+
+        \topic{Imbalanced Data}{%
+            \concept{Problem}: Accuracy misleading. Majority class dominates.\\
+            \concept{Class Weights}: \texttt{class\_weight='balanced'} in sklearn. Penalizes majority class errors more.\\
+            \concept{SMOTE}: Synthetic Minority Over-sampling. Creates synthetic examples via interpolation.\\
+            \concept{Under-sampling}: Remove majority class samples. Risk losing info.\\
+            \concept{Threshold Tuning}: Adjust decision threshold from 0.5 to balance precision/recall.\\
+            \concept{Metrics}: Use F1, precision, recall, PR-AUC instead of accuracy.\\
+            \concept{Stratified Split}: Maintains class proportions in train/test.%
+        }
+
+        \topic{Common Pitfalls}{%
+            \concept{Data Leakage}: Test info leaks to train (e.g., scaling before split). Always fit on train only.\\
+            \concept{Target Leakage}: Features contain info about target not available at prediction time.\\
+            \concept{Not Scaling}: Forget to scale test data or use wrong scaler. Always scale consistently.\\
+            \concept{Overfitting to CV}: Too many tuning iterations on same CV folds. Use nested CV or hold-out.\\
+            \concept{Ignoring Baseline}: Always compare to simple baseline (mean, majority class, logistic reg).\\
+            \concept{No Random State}: Results not reproducible. Always set random\_state for splits, models.%
+        }
+
+        \topic{Bias-Variance Diagnostics}{%
+            \concept{Learning Curves}: Plot train/val error vs training set size.\\
+            \concept{High Bias}: Both train \& val errors high, converge with small gap. Underfitting. Fix: add features, increase complexity.\\
+            \concept{High Variance}: Large gap between train (low) \& val (high). Overfitting. Fix: more data, regularization, simpler model.\\
+            \concept{More Data}: Helps high variance, doesn't help high bias.\\
+            \concept{sklearn}: \texttt{learning\_curve(model, X, y, cv=5)}%
+        }
+
+        \topic{sklearn Workflow}{%
+            \texttt{from sklearn.model\_selection import train\_test\_split}\\
+            \texttt{from sklearn.preprocessing import StandardScaler}\\
+            \texttt{from sklearn.pipeline import Pipeline}\\
+            \texttt{X\_train, X\_test, y\_train, y\_test = }\\
+            \texttt{\ \ train\_test\_split(X, y, test\_size=0.2, }\\
+            \texttt{\ \ stratify=y, random\_state=42)}\\
+            \texttt{pipe = Pipeline([}\\
+            \texttt{\ \ ('scaler', StandardScaler()),}\\
+            \texttt{\ \ ('model', ModelClass())])}\\
+            \texttt{pipe.fit(X\_train, y\_train)}\\
+            \texttt{y\_pred = pipe.predict(X\_test)}\\
+            \texttt{score = metric(y\_test, y\_pred)}%
+        }
+
+        \topic{Best Practices}{%
+            \concept{Data Split}: Always split BEFORE any preprocessing to prevent leakage.\\
+            \concept{Reproducibility}: Use \texttt{random\_state} for consistent results.\\
+            \concept{Scaling}: Critical for distance/margin models (k-NN, SVM, Neural Nets). Optional for trees.\\
+            \concept{Start Simple}: Begin with logistic/shallow tree, increase complexity as needed.\\
+            \concept{Cross-Validation}: Use CV for reliable performance estimates, detect overfitting.\\
+            \concept{Imbalanced Data}: Check class distribution, use stratified split, class weights, PR-AUC.\\
+            \concept{Pipelines}: Prevent leakage, ensure consistent preprocessing.\\
+            \concept{Documentation}: Track hyperparams, results, assumptions for reproducibility.%
+        }
+
+    \end{multicols}
+
+\end{document}
